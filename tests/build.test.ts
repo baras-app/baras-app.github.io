@@ -118,7 +118,9 @@ describe('install', () => {
     expect(warning.text).not.toMatch(/trojan|malware/i);
     expect(windows.innerHTML.indexOf('callout')).toBeGreaterThan(windows.innerHTML.lastIndexOf('</ol>'));
     expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
-    expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
+    expect(panels[2].text).not.toContain('WEBKIT_DISABLE_DMABUF_RENDERER');
+    expect(panels[2].text).toContain('sudo apt install ./BARAS_*_amd64.deb');
+    expect(panels[2].querySelector(`a[href="${RELEASES_URL}"]`)).not.toBeNull();
     expect(section.querySelector('.first-launch')?.text).toMatch(/combat logging/i);
   });
 });

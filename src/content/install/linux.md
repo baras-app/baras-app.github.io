@@ -12,8 +12,8 @@ chmod +x BARAS_*.AppImage
 ./BARAS_*.AppImage
 ```
 
-**Blank or white window on NVIDIA?** That's a known WebKitGTK issue. Start BARAS with:
+**On Debian, Ubuntu, Mint, Pop!_OS or another Debian-based distribution?** You can install the `.deb` package instead. Download it from the [releases page](https://github.com/baras-app/baras/releases/latest), then run:
 
 ```bash
-WEBKIT_DISABLE_DMABUF_RENDERER=1 ./BARAS_*.AppImage
+sudo apt install ./BARAS_*_amd64.deb
 ```
