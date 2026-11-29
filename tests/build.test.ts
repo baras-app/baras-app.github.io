@@ -24,9 +24,9 @@ describe('layout', () => {
     expect(doc.querySelector('body')?.text).toContain('SWTOR combat log parser');
   });
 
-  it('header links', () => {
-    const header = page('').querySelector('header')!;
-    for (const href of ['#features', '#install', '#faq', DISCORD_URL, GITHUB_URL]) {
+  it.each(['', 'guides', 'guides/file-locations', '404.html'])('header links work from /%s', (path) => {
+    const header = page(path).querySelector('header')!;
+    for (const href of ['/#features', '/#install', '/#faq', '/#top', DISCORD_URL, GITHUB_URL]) {
       expect(header.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }
   });
@@ -139,6 +139,19 @@ describe('guides', () => {
 
   it('footer links to guides', () => {
     expect(page('').querySelector('footer a[href="/guides/"]')).not.toBeNull();
+  });
+});
+
+describe('meta', () => {
+  it('index has social and SEO tags', () => {
+    const head = page('').querySelector('head')!;
+    const meta = (sel: string) => head.querySelector(sel)?.getAttribute('content');
+    expect(meta('meta[name="description"]')).toMatch(/Star Wars: The Old Republic/);
+    expect(meta('meta[property="og:title"]')).toBe('BARAS — SWTOR combat log parser');
+    expect(meta('meta[property="og:image"]')).toMatch(/^https:\/\/baras-app\.github\.io\//);
+    expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(head.querySelector('link[rel="icon"]')).not.toBeNull();
+    expect(head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://baras-app.github.io/');
   });
 });
 
