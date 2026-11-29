@@ -20,7 +20,7 @@ describe('layout', () => {
   it('index has title and eyebrow', () => {
     const doc = page('');
     expect(doc.querySelector('title')?.text).toBe('BARAS — SWTOR combat log parser');
-    expect(doc.querySelector('body')?.text).toContain('SWTOR combat log parser');
+    expect(doc.querySelector('.hero-eyebrow')?.text.trim()).toBe('Battle Analysis & Raid Assessment System');
   });
 
   it.each(['', 'guides', 'guides/file-locations', '404.html'])('header links work from /%s', (path) => {
