@@ -139,11 +139,13 @@ describe('features', () => {
 });
 
 describe('feature media', () => {
-  it('history row shows the clears summary', () => {
+  it('history row shows the run summary', () => {
     const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Your whole raid history')!;
     expect(row.querySelector('.media img')).not.toBeNull();
     expect(row.querySelector('.media-placeholder')).toBeNull();
     expect(row.querySelector('.body')?.text).toMatch(/fastest/i);
+    expect(row.querySelector('.body')?.text).toMatch(/run summar/i);
+    expect(row.querySelector('.media img')?.getAttribute('alt')).toMatch(/Dxun/);
   });
 
   it('Data Explorer row shows the rotation screenshot', () => {
