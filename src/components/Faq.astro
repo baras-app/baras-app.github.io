@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 
-const GROUPS = ['General', 'Timers', 'Effects', 'Linux'] as const;
+const GROUPS = ['Getting started', 'General', 'Switching to BARAS', 'Timers', 'Effects', 'Linux'] as const;
 const entries = await getCollection('faq');
 const groups = await Promise.all(
   GROUPS.map(async (name) => ({

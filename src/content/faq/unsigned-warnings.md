@@ -1,7 +1,7 @@
 ---
 question: "Why do Windows and macOS warn that BARAS isn't trusted?"
 group: General
-order: 3
+order: 4
 ---
 
 Windows and macOS show a warning for any application that isn't signed with a code-signing certificate. Signing proves the download came from the real developer.

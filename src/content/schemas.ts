@@ -25,7 +25,7 @@ export const installSchema = z.object({
 
 export const faqSchema = z.object({
   question: z.string(),
-  group: z.enum(['General', 'Timers', 'Effects', 'Linux']),
+  group: z.enum(['Getting started', 'General', 'Switching to BARAS', 'Timers', 'Effects', 'Linux']),
   order: z.number(),
   /** Anchor id; defaults to the file name */
   id: z.string().optional(),

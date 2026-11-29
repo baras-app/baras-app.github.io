@@ -110,9 +110,17 @@ describe('install', () => {
 
 describe('faq', () => {
   const QUESTIONS = [
+    'BARAS is open but shows no data. What\'s wrong?',
+    'Why don\'t the overlays show up over the game?',
+    'How do I update BARAS?',
+    'How do I report a bug or get help?',
     'Is BARAS allowed under the SWTOR Terms of Service?',
     'How does BARAS interact with my computer? Is it safe to use?',
+    'Will BARAS slow down my game?',
     'Why do Windows and macOS warn that BARAS isn\'t trusted?',
+    'I\'m coming from StarParse. Can I bring my settings or timers?',
+    'Will BARAS read my old combat logs?',
+    'How do I move BARAS to a new PC or back up my settings?',
     'SWTOR crashed. Will timers still work?',
     'Do timers keep working if I die?',
     'Why are some timers missing when others in the same fight work?',
@@ -120,7 +128,25 @@ describe('faq', () => {
     'A built-in timer is wrong. What should I do?',
     'Why do I need to set my alacrity in BARAS?',
     'Will BARAS run on my Linux distribution or desktop?',
+    'Where are my combat logs on Linux?',
   ];
+
+  it('faq groups in order', () => {
+    const groups = page('').querySelectorAll('#faq .faq-group h3').map((h) => h.text.trim());
+    expect(groups).toEqual(['Getting started', 'General', 'Switching to BARAS', 'Timers', 'Effects', 'Linux']);
+  });
+
+  it('help goes to Discord, not GitHub issues', () => {
+    const doc = page('');
+    for (const id of ['report-bug', 'misconfigured-timer']) {
+      const item = doc.querySelector(`details#${id}`)!;
+      expect(item.querySelector('a[href^="https://discord.gg/"]'), id).not.toBeNull();
+      expect(item.querySelector('a[href*="github.com"]'), id).toBeNull();
+    }
+    expect(doc.querySelector('#faq')!.querySelector('a[href*="/issues"]')).toBeNull();
+    const guide = page('guides/file-locations/').querySelector('main')!;
+    expect(guide.querySelector('a[href*="/issues"]')).toBeNull();
+  });
 
   it('faq section', () => {
     const section = page('').querySelector('#faq')!;
