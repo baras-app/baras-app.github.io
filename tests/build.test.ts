@@ -148,6 +148,16 @@ describe('faq', () => {
     expect(doc.querySelector('.first-launch')?.text).toContain('Enable combat logging to file');
   });
 
+  it('update and old-log answers describe the current app', () => {
+    const doc = page('');
+    const updating = doc.querySelector('details#updating')!.text;
+    expect(updating).toContain('gold');
+    expect(updating).not.toContain('version number');
+    const oldLogs = doc.querySelector('details#old-logs')!.text;
+    expect(oldLogs).toContain('first launch');
+    expect(oldLogs).toContain('Scan new logs at startup');
+  });
+
   it('help goes to Discord, not GitHub issues', () => {
     const doc = page('');
     for (const id of ['report-bug', 'misconfigured-timer']) {
