@@ -239,6 +239,10 @@ describe('meta', () => {
     expect(meta('meta[property="og:title"]')).toBe('BARAS — SWTOR combat log parser');
     expect(meta('meta[property="og:image"]')).toMatch(/^https:\/\/baras-app\.github\.io\//);
     expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(meta('meta[property="og:image"]')).toMatch(/og-card.*\.png$/);
+    expect(meta('meta[property="og:image:width"]')).toBe('1200');
+    expect(meta('meta[property="og:image:height"]')).toBe('630');
+    expect(meta('meta[property="og:image:alt"]')).toContain('The endgame of SWTOR parsers');
     expect(head.querySelector('link[rel="icon"]')).not.toBeNull();
     expect(head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://baras-app.github.io/');
   });

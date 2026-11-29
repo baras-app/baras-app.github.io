@@ -17,13 +17,15 @@ All text is Markdown. You shouldn't need to touch layout code to change what the
 | What | Where |
 | --- | --- |
 | Headline, pitch | `src/components/Hero.astro` |
+| Numbers band | `src/components/Stats.astro` |
 | Feature rows | `src/content/features/*.md` (one file per row, sorted by `order`) |
 | Small feature strip | `src/components/FeatureStrip.astro` |
-| Install steps | `src/content/install/{windows,macos,linux}.md` |
+| Install steps | `src/content/install/` (one file per OS tab) |
 | FAQ | `src/content/faq/*.md` (one file per question; the file name is the link anchor, e.g. `/#unsigned-warnings`) |
 | Guides | `src/content/guides/*.mdx` |
 | Colors and fonts | `src/styles/global.css` |
 | Old URL redirects | `astro.config.mjs` |
+| Link preview card | `scripts/og-card.html` (see below) |
 
 ### Add an FAQ question
 
@@ -56,6 +58,14 @@ import Callout from '../../components/Callout.astro';
 <Callout kind="tip" title="Heads up">…</Callout>
 ```
 
+## Link preview card
+
+Discord, Reddit and other sites show `src/assets/og-card.png` when someone shares a link to the site. Its source is `scripts/og-card.html`. After changing the headline or numbers there, regenerate the image (needs Chromium) and commit it:
+
+```bash
+npm run og-card
+```
+
 ## Screenshots and clips
 
 Until you add media, each slot shows a labelled placeholder at the correct shape (16:9 for the top of the page, 16:10 for features).
@@ -66,7 +76,7 @@ Until you add media, each slot shows a labelled placeholder at the correct shape
 image: ../../assets/screenshots/overlays.png
 ```
 
-The image at the top of the page is picked up automatically from `src/assets/screenshots/hero.png`. It's also used for link previews on Discord and elsewhere.
+The image at the top of the page is picked up automatically from `src/assets/screenshots/hero.png`.
 
 **Clip:** save an MP4 in `public/clips/` and set `video:`. If `image:` is also set, it's shown as the still frame until the clip plays. Clips play muted and on loop, only while they're on screen. Visitors who've asked their system for reduced motion get a play button instead. For the top of the page, `public/clips/hero.mp4` is picked up automatically.
 
