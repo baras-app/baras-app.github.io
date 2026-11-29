@@ -139,6 +139,13 @@ describe('features', () => {
 });
 
 describe('feature media', () => {
+  it('history row shows the clears summary', () => {
+    const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Your whole raid history')!;
+    expect(row.querySelector('.media img')).not.toBeNull();
+    expect(row.querySelector('.media-placeholder')).toBeNull();
+    expect(row.querySelector('.body')?.text).toMatch(/fastest/i);
+  });
+
   it('Data Explorer row shows the rotation screenshot', () => {
     const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Data Explorer')!;
     expect(row.querySelector('.media img')).not.toBeNull();
