@@ -153,11 +153,26 @@ describe('feature matrix', () => {
   it('names no other parser', () => {
     const text = page('').querySelector('.feature-matrix')!.text;
     expect(text).not.toMatch(/starparse|orbs/i);
-    for (const item of ['30+ customizable overlays', 'alacrity', '1,000+', 'trigger types', 'Replay', 'GCD', 'PvP', 'lockouts', 'tag']) {
+    for (const item of [
+      '30+ customizable overlays',
+      'alacrity',
+      '1,000+',
+      'trigger types',
+      'encounter state',
+      'every DoT',
+      'configuration-driven',
+      'interactive Data Explorer',
+      'Replay',
+      'GCD',
+      'PvP',
+      'lockouts',
+      'Advanced log management',
+    ]) {
       expect(text).toContain(item);
     }
     // Generic parser basics aren't the pitch.
     expect(text).not.toMatch(/threat meters|boss health bars/i);
+    expect(text).not.toMatch(/one-click|calendar|Tracks phases/i);
   });
 
   it('app-wide points sit under the groups', () => {
