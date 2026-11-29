@@ -40,6 +40,9 @@ describe('layout', () => {
     expect(exists('404.html')).toBe(true);
     expect(page('404.html').querySelector('main a[href="/"]')).not.toBeNull();
     expect(page('404.html').querySelector('main a[href="/guides/"]')).not.toBeNull();
+    const head = page('404.html').querySelector('head')!;
+    expect(head.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
   });
 });
 
@@ -50,6 +53,8 @@ describe('hero', () => {
     expect(links.length).toBe(4);
     for (const a of links) expect(a.getAttribute('href')).toBe(RELEASES_URL);
     expect(doc.querySelector('.dl-version')?.text.trim()).toBe('');
+    // Without JavaScript nothing is detected, so all three are offered as equals.
+    expect(doc.querySelector('.dl-also')?.text.trim()).toBe('Available for');
   });
 
   it('hero shows placeholder until a screenshot exists', () => {

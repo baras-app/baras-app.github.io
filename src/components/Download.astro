@@ -15,7 +15,7 @@ const platforms = [
   </a>
   <p class="dl-meta">
     <span class="dl-version"></span>
-    <span class="dl-also">Also for</span>
+    <span class="dl-also">Available for</span>
     {
       platforms.map((p) => (
         <a class="dl-alt" data-platform={p.id} href={RELEASES_URL}>
@@ -42,6 +42,7 @@ const platforms = [
 
     if (platform !== 'other') {
       label.textContent = `Download for ${PLATFORM_LABEL[platform]}`;
+      root.querySelector('.dl-also')!.textContent = 'Also for';
       root.querySelector(`.dl-alt[data-platform="${platform}"]`)?.setAttribute('hidden', '');
       if (platform === 'macos') {
         const note = document.createElement('small');
@@ -49,10 +50,8 @@ const platforms = [
         note.textContent = 'Apple Silicon';
         primary.append(note);
       }
-    } else {
-      // Can't run on this device; show all three as "Available for".
-      root.querySelector('.dl-also')!.textContent = 'Available for';
     }
+    // Otherwise this device can't run BARAS, and "Available for" all three stays as it is.
 
     fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))

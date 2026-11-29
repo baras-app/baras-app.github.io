@@ -8,13 +8,15 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Keep this page out of search results (and give it no canonical URL) */
+  noindex?: boolean;
 }
 
 const DEFAULT_TITLE = 'BARAS — SWTOR combat log parser';
 const DEFAULT_DESCRIPTION =
   'BARAS is a free, open-source combat log parser for Star Wars: The Old Republic, with customizable live overlays, more than 1,000 built-in raid timers, full fight replays and a history of every pull.';
 
-const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · BARAS` : DEFAULT_TITLE;
 
 // Link preview card. Its source is scripts/og-card.html; regenerate with `npm run og-card`.
@@ -31,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BARAS" />
     <meta property="og:title" content={fullTitle} />

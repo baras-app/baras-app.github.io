@@ -33,6 +33,7 @@ describe('Media', () => {
     expect(html).toMatch(/<video[^>]*data-autoplay/);
     expect(html).toContain('src="/clips/x.mp4"');
     expect(html).not.toContain('media-placeholder');
+    expect(html).toMatch(/<button[^>]*class="clip-toggle"[^>]*aria-label="Pause clip"/);
   });
 
   it('Media rejects bad video path', () => {
