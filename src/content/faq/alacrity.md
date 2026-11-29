@@ -1,7 +1,9 @@
 ---
-question: "What does alacrity do? Why can I set it in the application?"
+question: "Why do I need to set my alacrity in BARAS?"
 group: Effects
 order: 1
 ---
 
-In-game alacrity condenses the duration of ticking HOTs/DOTs and reduces the cooldown time of offensive abilities. In order to get accurate displays for abilities such as the Operative's Kolto Probe, BARAS should be set to your character's current alacrity.
+In-game alacrity shortens the duration of ticking HoTs and DoTs and the cooldowns of offensive abilities. BARAS can't detect your alacrity from the combat log, so set it to your character's current value to get accurate timings for abilities like the Operative's Kolto Probe.
+
+You can save alacrity presets for each character or discipline.

@@ -1,25 +1,28 @@
 ---
-question: "How does BARAS interact with my machine? Is it safe to use?"
+question: "How does BARAS interact with my computer? Is it safe to use?"
 group: General
-order: 3
+order: 2
 ---
 
-BARAS is an open-source project publicly hosted on GitHub. There is no telemetry or mechanisms to collect user data.
+BARAS is open source, publicly hosted on GitHub and written in Rust, a memory-safe programming language. Thousands of SWTOR players have used it for over a year.
 
-BARAS' interaction with your system is limited to the following:
+**BARAS has no telemetry and collects no user data. It never will.**
 
-**Directories accessed:**
+BARAS interacts with your system only in these ways:
 
-- The SWTOR combat log directory set by the user
-- The application's own configuration directory
+**Folders it reads and writes:**
+
+- The SWTOR combat log folder you choose
+- Its own configuration folder
 
 **System monitoring:**
 
-- The "auto-hide when not live" feature evaluates if `swtor.exe` is running in the process manager
-- OCR will screen capture the region underneath the raid frames overlay upon user input.
+- The "auto-hide when not live" setting checks whether a program whose name starts with `swtor` is running.
+- OCR captures the screen area under the raid frames overlay, only when you ask it to.
 
 **External services:**
 
-- **GitHub** — BARAS checks once on application start for available updates.
-- **Parsely.io** — The user can choose to upload specific files/encounters to Parsely.
-- **OCR model download** - when choosing to use OCR to auto-capture raid frame names, BARAS will download 12mb of OCR models from HuggingFace verified by a SHA-256 hash.
+- **GitHub:** BARAS checks for updates once, when it starts.
+- **Maps:** Maps for Replay are downloaded from a GitHub repository run by the BARAS organization. Each file is verified with a SHA-256 hash. Map downloads are opt-in and can be turned off.
+- **Parsely.io:** You can upload chosen logs or encounters to Parsely, and opt in or out of downloading percentile data.
+- **OCR models:** If you use OCR to capture raid frame names, BARAS downloads 12 MB of OCR models from Hugging Face, verified with a SHA-256 hash.

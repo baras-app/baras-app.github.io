@@ -1,14 +1,14 @@
 ---
-question: "Certain timers don't seem to be showing up, even though other timers are working in the same fight. Why?"
+question: "Why are some timers missing when others in the same fight work?"
 group: Timers
 order: 3
 ---
 
-The most common reason for this to occur is that `AbilityActivated` events for NPCs will not appear in the logs until the local player (you) direct casts an ability on that NPC.
+Usually because the game doesn't log an NPC's ability casts (`AbilityActivated` events) until you cast an ability directly on that NPC.
 
-Any timers based on boss ability casts are susceptible to this issue. It is prevalent in multi-boss encounters and when the player is a healer that doesn't target the boss.
+Any timer that's triggered by a boss's cast can be affected. It happens most in multi-boss fights, and to healers who never target the boss.
 
-Other known issues include:
+Other known causes:
 
-- Activity is not logged if the boss is in stealth
-- Some instances have distance mechanics, such as being trapped in the Styrak nightmare, that interfere with event logging
+- Nothing is logged while the boss is stealthed.
+- Some mechanics separate you from the fight and interfere with logging, such as being trapped in Styrak's nightmare.

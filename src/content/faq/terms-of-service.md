@@ -1,19 +1,18 @@
 ---
-question: "Is this against the SWTOR Terms of Service?"
+question: "Is BARAS allowed under the SWTOR Terms of Service?"
 group: General
-order: 2
+order: 1
 ---
 
-No. BARAS is an external application that only reads data from combat log files. All information in the combat logs has been intentionally offered
-by the developers for the player to use.
+Yes.
 
-BARAS is not a mod. BARAS does **NOT**:
+BARAS is an external application that only reads the combat log files. The game's developers write that information to the logs on purpose, for players to use.
 
-- read information from the game's memory
+BARAS is not a mod. It does **not**:
+
+- read the game's memory
 - modify game files
-- intercept communications between the game client and the sever
-- simulate user input to the game.
+- intercept traffic between the game client and the server
+- send input to the game
 
-**There is no direct interaction between BARAS and the SWTOR game client.** Everything in BARAS is driven via the combat logs.
-
-It uses the exact same data available to other parsing tools, like Starparse and ORBS, which have been used by the community for over a decade.
+**BARAS never interacts with the SWTOR game client directly.** Everything it does comes from the combat logs.

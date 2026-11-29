@@ -110,18 +110,16 @@ describe('install', () => {
 
 describe('faq', () => {
   const QUESTIONS = [
-    'What operating systems does BARAS support?',
-    'Is this against the SWTOR Terms of Service?',
-    'How does BARAS interact with my machine? Is it safe to use?',
-    "I get warnings that this application isn't trusted on Windows/macOS. Why?",
-    'SWTOR crashed — will timers still run?',
-    'Do timers continue working even if I die?',
-    "Certain timers don't seem to be showing up, even though other timers are working in the same fight. Why?",
-    'Timers seem to be firing too early or too late or de-syncing. Why?',
-    'A specific timer seems to be misconfigured. What do I do?',
-    'What does alacrity do? Why can I set it in the application?',
-    'Is GNOME supported?',
-    "The application won't work on my Linux distribution!",
+    'Is BARAS allowed under the SWTOR Terms of Service?',
+    'How does BARAS interact with my computer? Is it safe to use?',
+    'Why do Windows and macOS warn that BARAS isn\'t trusted?',
+    'SWTOR crashed. Will timers still work?',
+    'Do timers keep working if I die?',
+    'Why are some timers missing when others in the same fight work?',
+    'Why do some timers fire early, late or drift out of sync?',
+    'A built-in timer is wrong. What should I do?',
+    'Why do I need to set my alacrity in BARAS?',
+    'Will BARAS run on my Linux distribution or desktop?',
   ];
 
   it('faq section', () => {
@@ -129,6 +127,7 @@ describe('faq', () => {
     const summaries = section.querySelectorAll('details > summary').map((s) => s.text.trim());
     expect(summaries).toEqual(QUESTIONS);
     expect(section.querySelector('details#unsigned-warnings')).not.toBeNull();
+    expect(section.querySelector('details#linux')?.text).toContain('GNOME');
     const dead = section
       .querySelectorAll('a')
       .map((a) => a.getAttribute('href') ?? '')

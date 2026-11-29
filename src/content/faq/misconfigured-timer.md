@@ -1,7 +1,7 @@
 ---
-question: "A specific timer seems to be misconfigured. What do I do?"
+question: "A built-in timer is wrong. What should I do?"
 group: Timers
 order: 5
 ---
 
-Please report any default timers that are broken or inaccurate due to configuration issues. In the meantime, all timers — including the default built-in timers — can be fully edited in the Encounter Builder.
+Please report it on [Discord](https://discord.gg/zmtkYkhSM4) or [GitHub](https://github.com/baras-app/baras/issues). In the meantime you can fix it yourself: every timer, including the built-in ones, can be edited in the Encounter Builder.

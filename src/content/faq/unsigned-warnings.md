@@ -1,11 +1,9 @@
 ---
-question: "I get warnings that this application isn't trusted on Windows/macOS. Why?"
+question: "Why do Windows and macOS warn that BARAS isn't trusted?"
 group: General
-order: 4
+order: 3
 ---
 
-Microsoft and Apple will display warning messages if an application doesn't have a code-signing certificate. This is a
-common security practice to ensure the downloaded file is from the actual software developer.
+Windows and macOS show a warning for any application that isn't signed with a code-signing certificate. Signing proves the download came from the real developer.
 
-However, code signing certificates cost anywhere from $100-300 dollars per year to purchase and maintain. Since this is a
-small, non-commercial project maintained by a single developer I am not able to pay for code-signing certificates.
+Code-signing certificates cost $100–300 a year to buy and maintain. BARAS is a small, non-commercial project run by a solo developer, so I can't cover that cost.

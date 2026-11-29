@@ -1,10 +1,9 @@
 ---
-question: "Timers seem to be firing too early or too late or de-syncing. Why?"
+question: "Why do some timers fire early, late or drift out of sync?"
 group: Timers
 order: 4
 ---
 
-Boss ability casts and mechanics can be slightly delayed based on target changes, movement animations, and their ability priority order. For example, Propagator Core has around 5 abilities with the same priority value
-that can be off-cooldown at the same time. In this case the next ability cast is randomly chosen.
+Boss casts can shift slightly depending on target swaps, movement animations and the boss's ability priorities. For example, Propagator Core has about five abilities with the same priority that can come off cooldown at the same time, and the game picks the next cast at random.
 
-Standard timers are not able to predict this. BARAS has an experimental Ability Queue feature that attempts to visualize the boss' ability cool downs and predict the next cast.
+Regular timers can't predict that. BARAS has an experimental Ability Queue overlay that shows the boss's cooldowns and tries to predict the next cast.
