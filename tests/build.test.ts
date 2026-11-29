@@ -115,7 +115,7 @@ describe('install', () => {
     for (const label of ['Keep', 'Keep anyway', 'More info', 'Run anyway']) expect(windows.text).toContain(label);
     const warning = windows.querySelector('aside.callout[data-kind="warning"]')!;
     expect(warning.text).toMatch(/antivirus/i);
-    expect(warning.text).toContain('Trojan');
+    expect(warning.text).not.toMatch(/trojan|malware/i);
     expect(windows.innerHTML.indexOf('callout')).toBeGreaterThan(windows.innerHTML.lastIndexOf('</ol>'));
     expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
     expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
@@ -176,7 +176,7 @@ describe('faq', () => {
   it('unsigned answer covers antivirus false positives', () => {
     const answer = page('').querySelector('details#unsigned-warnings')!.text;
     expect(answer).toMatch(/antivirus/i);
-    expect(answer).toContain('Trojan');
+    expect(answer).not.toMatch(/trojan|malware/i);
   });
 
   it('help goes to Discord, not GitHub issues', () => {
