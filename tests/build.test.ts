@@ -119,6 +119,29 @@ describe('faq', () => {
   });
 });
 
+describe('guides', () => {
+  it('guides index lists file-locations', () => {
+    expect(page('guides').querySelector('main a[href="/guides/file-locations/"]')).not.toBeNull();
+  });
+
+  it('file-locations guide renders', () => {
+    const doc = page('guides/file-locations');
+    expect(doc.querySelector('main h1')?.text.trim()).toBe('File Locations');
+    expect(doc.querySelector('main table')).not.toBeNull();
+    const tabs = doc.querySelectorAll('main div.tabs');
+    expect(tabs.length).toBe(2);
+    for (const t of tabs) {
+      expect(t.querySelectorAll('section.tab-panel').map((p) => p.querySelector('h3')?.text.trim())).toEqual(['Windows', 'Linux', 'macOS']);
+    }
+    expect(doc.querySelectorAll('main aside.callout').length).toBeGreaterThanOrEqual(2);
+    expect(doc.querySelector('main')!.text).not.toContain(':::');
+  });
+
+  it('footer links to guides', () => {
+    expect(page('').querySelector('footer a[href="/guides/"]')).not.toBeNull();
+  });
+});
+
 describe('redirects', () => {
   it.each(REDIRECTS)('%s → %s', (from, to) => {
     expect(exists(from), from).toBe(true);

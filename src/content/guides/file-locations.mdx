@@ -1,0 +1,97 @@
+---
+title: File Locations
+order: 1
+description: Where BARAS stores its settings, custom timers and effects, history, and logs on each operating system.
+---
+
+import Tabs from '../../components/Tabs.astro';
+import TabPanel from '../../components/TabPanel.astro';
+import Callout from '../../components/Callout.astro';
+
+BARAS keeps everything it writes in one **BARAS folder**. Your combat logs stay in the folder SWTOR writes them to; BARAS only reads them.
+
+## The BARAS folder
+
+<Tabs syncKey="os" autoSelectPlatform>
+  <TabPanel label="Windows" platform="windows">
+    ```
+    %APPDATA%\baras
+    ```
+    Paste this into the File Explorer address bar. It usually expands to `C:\Users\<you>\AppData\Roaming\baras`.
+
+    **Exception:** your settings file lives one folder deeper, at `%APPDATA%\baras\config\config.toml`.
+  </TabPanel>
+  <TabPanel label="Linux" platform="linux">
+    ```
+    ~/.config/baras
+    ```
+    If you set `XDG_CONFIG_HOME`, it's `$XDG_CONFIG_HOME/baras` instead.
+  </TabPanel>
+  <TabPanel label="macOS" platform="macos">
+    ```
+    ~/Library/Application Support/baras
+    ```
+    In Finder, press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd> and paste the path.
+
+    **Exception:** your settings file lives at `~/.config/baras/config.toml`.
+  </TabPanel>
+</Tabs>
+
+### What's inside
+
+| Path | What it holds | Safe to delete? |
+| --- | --- | --- |
+| `config.toml` | All settings: log folder, overlay layouts and profiles, Parsely login, hotkeys. See the OS tabs above for where it lives on Windows and macOS. | Resets **all** settings |
+| `config.toml.bak` | Copy of a settings file BARAS couldn't read. It's made automatically before falling back to defaults. | Yes |
+| `definitions/encounters/` | Timers, phases, counters and notes you created or edited in the Encounter Builder. | Loses your custom timers |
+| `definitions/effects.toml` | Effects you created or edited in the Effects Tracker. | Loses your custom effects |
+| `timer_preferences.toml` | Your on/off, color and audio choices for built-in timers. | Resets timer preferences |
+| `sounds/` | Your own audio files for timers and alerts. Drop `.wav` or `.mp3` files here. | Loses your custom sounds |
+| `history/` | Saved boss pulls, dummy parses and PvP matches shown in History. | Loses pull history |
+| `library.json`, `characters.json` | Log library notes and your character list. | Loses notes and characters |
+| `archive/` | Compressed copies of combat logs you archived from the Library. | Loses those logs |
+| `data/` | Temporary encounter data for the log you have open. | Yes. It's cleared on every launch. |
+| `area_cache.json`, `directory_cache.json` | Indexes of your log folder, rebuilt automatically. | Yes |
+| `baras.log`, `baras.log.1` | BARAS's own diagnostic log. | Yes |
+
+<Callout kind="tip" title="Backing up">
+
+To keep your setup when reinstalling or moving PCs, copy `config.toml`, the `definitions/` folder, `timer_preferences.toml` and `sounds/`. Copy `history/` too if you want your pull history.
+
+</Callout>
+
+## SWTOR combat logs
+
+BARAS reads the logs SWTOR writes. You can change the folder in **Settings**.
+
+<Tabs syncKey="os" autoSelectPlatform>
+  <TabPanel label="Windows" platform="windows">
+    ```
+    Documents\Star Wars - The Old Republic\CombatLogs
+    ```
+    If OneDrive backs up your Documents folder, look under `OneDrive\Documents\...` instead.
+  </TabPanel>
+  <TabPanel label="Linux" platform="linux">
+    For Steam/Proton, this is the default BARAS uses:
+    ```
+    ~/.local/share/Steam/steamapps/compatdata/1286830/pfx/drive_c/users/steamuser/Documents/Star Wars - The Old Republic/CombatLogs
+    ```
+    For a different Steam library or a custom Wine prefix, look for the same `drive_c/users/<user>/Documents/...` path inside that prefix.
+  </TabPanel>
+  <TabPanel label="macOS" platform="macos">
+    ```
+    ~/Documents/Star Wars - The Old Republic/CombatLogs
+    ```
+    BARAS doesn't fill this in automatically on macOS, so select the folder in **Settings** on first launch.
+  </TabPanel>
+</Tabs>
+
+<Callout kind="note">
+
+SWTOR only writes combat logs if **Enable Combat Logging** is turned on in the game's Preferences → Combat Logging.
+
+</Callout>
+
+## Reporting a problem
+
+When asking for help on [Discord](https://discord.gg/zmtkYkhSM4) or [GitHub](https://github.com/baras-app/baras/issues), attach `baras.log` from the BARAS folder. If the issue only happens with one fight, attach that combat log too.
