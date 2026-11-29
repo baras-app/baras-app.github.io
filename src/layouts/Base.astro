@@ -1,0 +1,37 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const DEFAULT_TITLE = 'BARAS — SWTOR combat log parser';
+const DEFAULT_DESCRIPTION =
+  'BARAS is a free, open-source combat log parser for Star Wars: The Old Republic, with customizable live overlays, built-in encounter timers and a full history of every fight.';
+
+const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · BARAS` : DEFAULT_TITLE;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0e0f13" />
+  </head>
+  <body id="top">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+
+const hasGuides = (await getCollection('guides')).length > 0;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="links">
+      <a href="https://discord.gg/zmtkYkhSM4">Discord</a>
+      <a href="https://github.com/baras-app/baras">GitHub</a>
+      {hasGuides && <a href="/guides/">Guides</a>}
+      <a href="https://github.com/baras-app/baras/releases">Releases</a>
+    </div>
+    <p class="credit">
+      © {year} BARAS contributors · MIT License<br />
+      BARAS is a fan project and is not affiliated with EA or Broadhaven.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0 48px;
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 32px;
+    align-items: flex-start;
+  }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  .credit { margin: 0; line-height: 1.7; }
+</style>

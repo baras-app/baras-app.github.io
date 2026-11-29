@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found">
+  <section class="container lost">
+    <p class="eyebrow">404</p>
+    <h1>This page has left the instance.</h1>
+    <p>
+      The old documentation pages have been retired. Everything you need to get
+      started is on the main page now.
+    </p>
+    <p class="actions">
+      <a class="btn" href="/">Back to BARAS</a>
+      <a href="/#faq">FAQ</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 640px;
+  }
+  h1 { font-size: 2rem; margin: 0.3rem 0 0.8rem; letter-spacing: -0.01em; }
+  p { color: var(--muted); }
+  .actions { display: flex; gap: 20px; align-items: center; margin-top: 1.2rem; }
+  .btn {
+    background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+    color: #06121f;
+    font-weight: 600;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+</style>
