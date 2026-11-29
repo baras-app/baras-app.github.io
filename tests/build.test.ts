@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { page, raw, exists, DISCORD_URL, GITHUB_URL, RELEASES_URL } from './helpers';
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { page, raw, exists, DIST, DISCORD_URL, GITHUB_URL, RELEASES_URL } from './helpers';
 
 const REDIRECTS: [string, string][] = [
   ['getting-started/installation', '/#install'],
@@ -79,9 +81,15 @@ describe('hero', () => {
     expect(doc.querySelector('.dl-also')?.text.trim()).toBe('Available for');
   });
 
-  it('hero shows placeholder until a screenshot exists', () => {
+  it('hero plays the replay clip with a poster frame', () => {
     const hero = page('').querySelector('.hero')!;
-    expect(hero.querySelector('.media')).not.toBeNull();
+    const video = hero.querySelector('.media video')!;
+    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/hero.mp4');
+    expect(video.getAttribute('poster')).toMatch(/\.(webp|jpg|png)$/);
+    expect(hero.querySelector('.media-placeholder')).toBeNull();
+    const clip = join(DIST, 'clips/hero.mp4');
+    expect(existsSync(clip)).toBe(true);
+    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
     expect(hero.querySelector('h1')?.text.trim()).toBe('The endgame of SWTOR parsers.');
   });
 
