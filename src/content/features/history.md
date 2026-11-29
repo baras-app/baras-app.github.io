@@ -1,9 +1,9 @@
 ---
-title: History & Data Explorer
-eyebrow: Analysis
-order: 4
-alt: The BARAS Data Explorer showing a boss pull's damage breakdown and DPS chart
-placeholder: Data Explorer on a boss pull
+title: Your whole raid history
+eyebrow: History
+order: 6
+alt: BARAS listing past operation pulls by boss, difficulty and date
+placeholder: a list of past pulls across many raid nights
 ---
 
-Every boss pull is saved. Dig into damage, healing and damage taken by ability, follow the fight on charts and a filterable combat log, see exactly how each death happened, and compare a boss across all of your logs.
+BARAS accounts for the combat log's quirks, like swapping characters mid-raid or resetting an instance, so every pull is recorded correctly, going back as far as your logs do. Every pull is indexed, so any fight you've ever logged is a few clicks away, and you can compare a boss across all of them. Old logs are compressed automatically, so keeping years of history takes less space, and they reopen whenever you need them.

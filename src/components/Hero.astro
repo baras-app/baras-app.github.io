@@ -15,20 +15,25 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
   <div class="container grid">
     <div class="copy">
       <p class="eyebrow hero-eyebrow">SWTOR combat log parser</p>
-      <h1>Every fight, measured.</h1>
+      <h1>Every fight, replayed.</h1>
       <p class="pitch">
-        Live overlays, built-in raid timers and a searchable history of every pull,
-        for Star Wars: The Old Republic.
+        A fast, lightweight parser for Star Wars: The Old Republic. Live overlays,
+        more than 1,000 built-in raid timers, and every pull you've ever logged,
+        down to a full replay on the map.
       </p>
       <Download />
+      <p class="trust">
+        Reads your combat logs only. No game memory, no mods, no telemetry.
+        <a href="/#terms-of-service">Is it allowed?</a>
+      </p>
     </div>
     <Media
       class="hero-media"
       image={heroImage}
       video={heroVideo}
-      alt="BARAS overlays running over SWTOR during a raid boss fight"
+      alt="BARAS replaying a raid boss pull on the operation's map"
       ratio="16/9"
-      placeholder="BARAS overlays running in-game"
+      placeholder="a boss pull replayed on the map"
       eager
     />
   </div>
@@ -68,6 +73,13 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
     max-width: 30em;
     margin: 0;
   }
+  .trust {
+    margin: 18px 0 0;
+    color: var(--faint);
+    font-size: 0.86rem;
+  }
+  .trust a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+  .trust a:hover { color: var(--text); }
   .hero :global(.hero-media) {
     border-color: #4a9eff40;
     box-shadow: 0 24px 60px #000b, 0 0 48px #4a9eff22;

@@ -1,0 +1,60 @@
+---
+// Update these when the numbers change. The timer count comes from the app's
+// core/definitions/encounters ([[boss.timer]] entries).
+const stats = [
+  { value: '~1 s', label: 'to parse a 200 MB log, phases and all*' },
+  { value: '<300 MB', label: 'of memory, typically' },
+  { value: '1,000+', label: 'built-in boss timers' },
+  { value: '13', label: 'Data Explorer views, including Replay' },
+];
+---
+
+<section class="stats-band" aria-label="BARAS in numbers">
+  <div class="container">
+    <ul class="stats">
+      {
+        stats.map((s) => (
+          <li>
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="stats-note">
+      *Measured on a 32-core desktop. Parsing runs in parallel, so it scales with your CPU.
+      Built in Rust.
+    </p>
+  </div>
+</section>
+
+<style>
+  .stats-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 28px 0 18px;
+  }
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  li { display: flex; flex-direction: column; gap: 4px; }
+  .stat-value {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label { color: var(--muted); font-size: 0.9rem; }
+  .stats-note { margin: 16px 0 0; color: var(--faint); font-size: 0.78rem; }
+
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

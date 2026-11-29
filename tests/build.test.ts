@@ -57,6 +57,22 @@ describe('hero', () => {
     expect(hero.querySelector('.media')).not.toBeNull();
     expect(hero.querySelector('h1')).not.toBeNull();
   });
+
+  it('trust line links to the Terms of Service answer', () => {
+    const doc = page('');
+    const trust = doc.querySelector('.hero .trust')!;
+    expect(trust.text).toContain('No game memory');
+    const href = trust.querySelector('a')?.getAttribute('href');
+    expect(href).toBe('/#terms-of-service');
+    expect(doc.querySelector('#terms-of-service')).not.toBeNull();
+  });
+
+  it('stats band', () => {
+    const stats = page('').querySelector('.stats-band')!;
+    const values = stats.querySelectorAll('.stat-value').map((v) => v.text.trim());
+    expect(values).toEqual(['~1 s', '<300 MB', '1,000+', '13']);
+    expect(stats.querySelector('.stats-note')?.text).toContain('32-core');
+  });
 });
 
 describe('features', () => {
@@ -67,9 +83,11 @@ describe('features', () => {
       'Overlays',
       'Encounter timers',
       'Effects & raid frames',
-      'History & Data Explorer',
+      'Replay',
+      'Data Explorer',
+      'Your whole raid history',
     ]);
-    expect(rows.map((r) => r.classList.contains('flip'))).toEqual([false, true, false, true]);
+    expect(rows.map((r) => r.classList.contains('flip'))).toEqual([false, true, false, true, false, true]);
     expect(rows.every((r) => r.querySelector('.media'))).toBe(true);
     expect(section.querySelector('.feature-strip')?.text).toContain('Parsely');
     expect(section.text).not.toMatch(/\b\d+\s+overlays\b/i);
