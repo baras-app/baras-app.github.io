@@ -172,7 +172,7 @@ describe('feature matrix', () => {
     }
     // Generic parser basics aren't the pitch.
     expect(text).not.toMatch(/threat meters|boss health bars/i);
-    expect(text).not.toMatch(/one-click|calendar|Tracks phases/i);
+    expect(text).not.toMatch(/one-click|calendar|Tracks phases|chain off/i);
   });
 
   it('app-wide points sit under the groups', () => {
