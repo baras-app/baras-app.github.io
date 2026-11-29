@@ -26,8 +26,10 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
       </p>
       <Download />
       <p class="trust">
-        Reads your combat logs only. No game memory, no mods, no telemetry.
-        <a href="/#terms-of-service">Is it allowed?</a>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="trust-part">Only reads your combat logs.</span>
+        <span class="trust-part">No mods, no telemetry.</span>
+        <a href="/#terms-of-service">Learn more</a>
       </p>
     </div>
     <Media
@@ -84,9 +86,15 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
   }
   .trust {
     margin: 18px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
     color: var(--faint);
     font-size: 0.86rem;
   }
+  .trust svg { color: var(--accent); flex: none; }
+  .trust-part, .trust a { white-space: nowrap; }
   .trust a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
   .trust a:hover { color: var(--text); }
   .hero :global(.hero-media) {

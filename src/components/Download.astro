@@ -1,5 +1,6 @@
 ---
 import { RELEASES_URL } from './download';
+import PlatformIcon from './PlatformIcon.astro';
 
 const platforms = [
   { id: 'windows', label: 'Windows' },
@@ -10,7 +11,8 @@ const platforms = [
 
 <div class="download" data-download>
   <a class="dl-primary" href={RELEASES_URL}>
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+    <svg class="dl-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+    {platforms.map((p) => <PlatformIcon platform={p.id} size={18} hidden />)}
     <span class="dl-label">Download</span>
   </a>
   <p class="dl-meta">
@@ -19,12 +21,12 @@ const platforms = [
     {
       platforms.map((p) => (
         <a class="dl-alt" data-platform={p.id} href={RELEASES_URL}>
+          <PlatformIcon platform={p.id} size={13} />
           {p.label}
         </a>
       ))
     }
-    <span class="dl-sep" aria-hidden="true">·</span>
-    <span>Free &amp; open source</span>
+    <span class="dl-free">Free &amp; open source</span>
   </p>
 </div>
 
@@ -42,6 +44,8 @@ const platforms = [
 
     if (platform !== 'other') {
       label.textContent = `Download for ${PLATFORM_LABEL[platform]}`;
+      primary.querySelector('.dl-arrow')?.setAttribute('hidden', '');
+      primary.querySelector(`.platform-icon[data-platform="${platform}"]`)?.removeAttribute('hidden');
       root.querySelector('.dl-also')!.textContent = 'Also for';
       root.querySelector(`.dl-alt[data-platform="${platform}"]`)?.setAttribute('hidden', '');
       if (platform === 'macos') {
@@ -115,6 +119,10 @@ const platforms = [
     padding-right: 10px;
     border-right: 1px solid var(--border-strong);
   }
+  .dl-primary :global(svg[hidden]) { display: none; }
+  .dl-free { white-space: nowrap; }
+  .dl-alt { display: inline-flex; align-items: center; gap: 5px; }
+  .dl-alt :global(.platform-icon) { opacity: 0.85; }
   .dl-alt { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
   .dl-alt:hover { color: var(--text); }
   .dl-alt[hidden] { display: none; }

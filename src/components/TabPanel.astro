@@ -1,4 +1,6 @@
 ---
+import PlatformIcon from './PlatformIcon.astro';
+
 interface Props {
   label: string;
   platform?: 'windows' | 'macos' | 'linux';
@@ -7,6 +9,6 @@ const { label, platform } = Astro.props;
 ---
 
 <section class="tab-panel" data-label={label} data-platform={platform}>
-  <h3 class="tab-heading">{label}</h3>
+  <h3 class="tab-heading">{platform && <PlatformIcon platform={platform} size={15} />}{label}</h3>
   <slot />
 </section>

@@ -93,6 +93,24 @@ describe('hero', () => {
     expect(hero.querySelector('h1')?.text.trim()).toBe('The endgame of SWTOR parsers.');
   });
 
+  it('platform icons on the download links', () => {
+    const dl = page('').querySelector('[data-download]')!;
+    for (const p of ['windows', 'macos', 'linux']) {
+      expect(dl.querySelector(`.dl-alt[data-platform="${p}"] svg.platform-icon`), p).not.toBeNull();
+      // The main button carries every icon, hidden until the visitor's platform is known.
+      expect(dl.querySelector(`.dl-primary svg.platform-icon[data-platform="${p}"][hidden]`), p).not.toBeNull();
+    }
+  });
+
+  it('platform icons on the install tab headings', () => {
+    const panels = page('').querySelectorAll('#install section.tab-panel');
+    expect(panels.map((p) => p.querySelector('.tab-heading svg.platform-icon')?.getAttribute('data-platform'))).toEqual([
+      'windows',
+      'macos',
+      'linux',
+    ]);
+  });
+
   it('mascot sits above the headline', () => {
     const copy = page('').querySelector('.hero .copy')!;
     const mascot = copy.querySelector('img.mascot')!;
@@ -104,9 +122,15 @@ describe('hero', () => {
   it('trust line links to the Terms of Service answer', () => {
     const doc = page('');
     const trust = doc.querySelector('.hero .trust')!;
-    expect(trust.text).toContain('No game memory');
-    const href = trust.querySelector('a')?.getAttribute('href');
-    expect(href).toBe('/#terms-of-service');
+    const text = trust.text.replace(/\s+/g, ' ');
+    expect(text).toContain('Only reads your combat logs.');
+    expect(text).toContain('No mods, no telemetry.');
+    expect(text).not.toContain('Is it allowed');
+    const link = trust.querySelector('a')!;
+    expect(link.text.trim()).toBe('Learn more');
+    expect(link.getAttribute('href')).toBe('/#terms-of-service');
+    // Each phrase stays whole when the line wraps.
+    expect(trust.querySelectorAll('.trust-part').length).toBe(2);
     expect(doc.querySelector('#terms-of-service')).not.toBeNull();
   });
 

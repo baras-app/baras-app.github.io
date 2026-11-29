@@ -40,7 +40,9 @@ const { syncKey, autoSelectPlatform = false } = Astro.props;
       btn.type = 'button';
       btn.className = 'tab';
       btn.id = `${id}-tab`;
-      btn.textContent = panel.dataset.label ?? '';
+      const icon = panel.querySelector(':scope > .tab-heading svg');
+      if (icon) btn.append(icon.cloneNode(true));
+      btn.append(panel.dataset.label ?? '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-controls', `${id}-panel`);
       panel.id = `${id}-panel`;
@@ -126,6 +128,7 @@ const { syncKey, autoSelectPlatform = false } = Astro.props;
     cursor: pointer;
   }
   .tabs :global(.tab:hover) { color: var(--text); }
+  .tabs :global(.tab), .tabs :global(.tab-heading) { display: inline-flex; align-items: center; gap: 7px; }
   .tabs :global(.tab[aria-selected='true']) {
     background: #4a9eff1f;
     color: var(--accent-bright);
