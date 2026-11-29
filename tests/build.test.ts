@@ -137,10 +137,10 @@ describe('hero', () => {
   it('stats band', () => {
     const stats = page('').querySelector('.stats-band')!;
     const values = stats.querySelectorAll('.stat-value').map((v) => v.text.trim());
-    expect(values).toEqual(['Blazing-fast parsing', 'Tiny memory footprint', 'Fully configurable', 'Fully customizable']);
+    expect(values).toEqual(['Blazing-fast parsing', 'Tiny, stable memory footprint', 'Fully configurable', 'Fully customizable']);
     const text = stats.text.replace(/\s+/g, ' ');
-    expect(text).toContain('Under 200 MB of memory');
-    expect(text).not.toContain('300 MB');
+    expect(text).toContain("Doesn't grow with your logs");
+    expect(text).not.toMatch(/\d+ MB of memory/);
     expect(text).toContain('1,000+');
     expect(text).toContain('30+');
     expect(stats.querySelector('.stats-note')?.text).toContain('32-core');

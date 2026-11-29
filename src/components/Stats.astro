@@ -3,7 +3,7 @@
 // core/definitions/encounters ([[boss.timer]] entries).
 const stats = [
   { value: 'Blazing-fast parsing', label: 'A 200 MB log in about a second, phases and all*' },
-  { value: 'Tiny memory footprint', label: 'Under 200 MB of memory' },
+  { value: 'Tiny, stable memory footprint', label: "Doesn't grow with your logs. Run it as long as you want." },
   { value: 'Fully configurable', label: '1,000+ built-in timers, every one editable' },
   { value: 'Fully customizable', label: '30+ overlays, styled your way' },
 ];
@@ -48,6 +48,7 @@ const stats = [
     font-size: clamp(1.1rem, 1.7vw, 1.3rem);
     font-weight: 700;
     letter-spacing: -0.01em;
+    line-height: 1.25;
     color: var(--text);
   }
   .stat-label { color: var(--muted); font-size: 0.9rem; }
