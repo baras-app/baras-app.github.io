@@ -163,14 +163,42 @@ describe('feature media', () => {
     expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
   });
 
-  it('Data Explorer row has an Overview and Charts gallery that opens full size', () => {
+  it('Data Explorer row has an Overview, Charts and Death recap gallery that opens full size', () => {
     const items = explorer().querySelectorAll('.gallery figure');
-    expect(items.map((f) => f.querySelector('figcaption')?.text.trim().split(':')[0])).toEqual(['Overview', 'Charts']);
+    expect(items.map((f) => f.querySelector('figcaption')?.text.trim().split(':')[0])).toEqual(['Overview', 'Charts', 'Death recap']);
     for (const f of items) {
       const a = f.querySelector('a')!;
       expect(a.getAttribute('href')).toMatch(/\.(png|jpg|webp)$/);
       expect(a.querySelector('img')?.getAttribute('alt')).toBeTruthy();
     }
+  });
+});
+
+describe('feature media, all rows', () => {
+  const row = (title: string) =>
+    page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === title)!;
+  const captions = (title: string) =>
+    row(title).querySelectorAll('.gallery figcaption').map((c) => c.text.trim().split(':')[0]);
+
+  it('timers and effects rows show their editors', () => {
+    for (const title of ['Encounter timers', 'Effects & raid frames']) {
+      expect(row(title).querySelector('.media img'), title).not.toBeNull();
+      expect(row(title).querySelector('.media-placeholder'), title).toBeNull();
+    }
+  });
+
+  it('replay row plays the light-mode replay clip', () => {
+    const video = row('Replay').querySelector('.media video')!;
+    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/replay.mp4');
+    expect(video.getAttribute('poster')).toBeTruthy();
+    const clip = join(DIST, 'clips/replay.mp4');
+    expect(existsSync(clip)).toBe(true);
+    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
+  });
+
+  it('galleries', () => {
+    expect(captions('Overlays')).toEqual(['Overlay controls']);
+    expect(captions('Your whole raid history')).toEqual(['Boss statistics', 'Character roster']);
   });
 });
 

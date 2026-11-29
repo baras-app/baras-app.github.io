@@ -2,7 +2,9 @@
 title: Replay
 eyebrow: Analysis
 order: 4
-alt: BARAS replaying a boss pull on the operation's map, with raid positions and boss casts on a timeline
+image: ../../assets/screenshots/replay-poster.jpg
+video: /clips/replay.mp4
+alt: BARAS replaying an Aivela & Esne pull in Valley of the Machine Gods in light mode, with every player and boss on the map, the bosses' cones and ranges, and the fight's timeline
 placeholder: a boss pull replayed on the map
 ---
 

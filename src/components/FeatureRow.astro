@@ -22,7 +22,7 @@ const d = entry.data;
   </div>
   {
     d.gallery && (
-      <div class="gallery">
+      <div class="gallery" style={`--cols:${Math.max(d.gallery.length, 2)}`}>
         {d.gallery.map((g) => (
           <figure>
             <a href={g.image.src} target="_blank" rel="noopener">
@@ -55,7 +55,7 @@ const d = entry.data;
   .gallery {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
     gap: 24px;
     margin-top: -16px;
   }

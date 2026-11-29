@@ -2,7 +2,8 @@
 title: Encounter timers
 eyebrow: Raiding
 order: 2
-alt: BARAS encounter timers counting down boss mechanics during an operation
+image: ../../assets/screenshots/timers-editor.png
+alt: The BARAS timer editor for Nahut in Gods from the Machine, editing a countdown that starts on an ability cast, cancels when either of two phases begins, and runs for 12 seconds
 placeholder: boss timers counting down mid-fight
 ---
 

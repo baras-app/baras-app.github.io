@@ -2,7 +2,8 @@
 title: Effects & raid frames
 eyebrow: Tracking
 order: 3
-alt: BARAS raid frames showing HoTs and debuffs on group members
+image: ../../assets/screenshots/effects-editor.png
+alt: "The BARAS effects editor in light mode, editing Affliction for Lightning Sorcerers: tracked on the DoT Tracker overlay, applied when the effect lands, and refreshed by a cast and by damage from three abilities"
 placeholder: raid frames with HoTs and debuffs
 ---
 
