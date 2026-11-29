@@ -137,8 +137,12 @@ describe('hero', () => {
   it('stats band', () => {
     const stats = page('').querySelector('.stats-band')!;
     const values = stats.querySelectorAll('.stat-value').map((v) => v.text.trim());
-    expect(values).toEqual(['~1 s', '<300 MB', '1,000+', '30+']);
-    expect(stats.text).toContain('customizable overlays');
+    expect(values).toEqual(['Blazing-fast parsing', 'Tiny memory footprint', 'Fully configurable', 'Fully customizable']);
+    const text = stats.text.replace(/\s+/g, ' ');
+    expect(text).toContain('Under 200 MB of memory');
+    expect(text).not.toContain('300 MB');
+    expect(text).toContain('1,000+');
+    expect(text).toContain('30+');
     expect(stats.querySelector('.stats-note')?.text).toContain('32-core');
   });
 });
@@ -240,6 +244,10 @@ describe('feature matrix', () => {
       'Logs & characters',
     ]);
     for (const g of groups) expect(g.querySelectorAll('li').length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('Features heading', () => {
+    expect(page('').querySelector('#features .section-title')?.text.trim()).toBe('Everything you could ask for in a parser.');
   });
 
   it('lead line under the Features heading', () => {

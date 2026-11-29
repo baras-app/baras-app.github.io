@@ -2,10 +2,10 @@
 // Update these when the numbers change. The timer count comes from the app's
 // core/definitions/encounters ([[boss.timer]] entries).
 const stats = [
-  { value: '~1 s', label: 'to parse a 200 MB log, phases and all*' },
-  { value: '<300 MB', label: 'of memory, typically' },
-  { value: '1,000+', label: 'built-in boss timers' },
-  { value: '30+', label: 'customizable overlays' },
+  { value: 'Blazing-fast parsing', label: 'A 200 MB log in about a second, phases and all*' },
+  { value: 'Tiny memory footprint', label: 'Under 200 MB of memory' },
+  { value: 'Fully configurable', label: '1,000+ built-in timers, every one editable' },
+  { value: 'Fully customizable', label: '30+ overlays, styled your way' },
 ];
 ---
 
@@ -45,11 +45,10 @@ const stats = [
   }
   li { display: flex; flex-direction: column; gap: 4px; }
   .stat-value {
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-size: clamp(1.1rem, 1.7vw, 1.3rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--text);
-    font-variant-numeric: tabular-nums;
   }
   .stat-label { color: var(--muted); font-size: 0.9rem; }
   .stats-note { margin: 16px 0 0; color: var(--faint); font-size: 0.78rem; }
