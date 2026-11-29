@@ -148,11 +148,29 @@ describe('feature media', () => {
     expect(row.querySelector('.media img')?.getAttribute('alt')).toMatch(/Dxun/);
   });
 
-  it('Data Explorer row shows the rotation screenshot', () => {
-    const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Data Explorer')!;
-    expect(row.querySelector('.media img')).not.toBeNull();
+  const explorer = () =>
+    page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Data Explorer')!;
+
+  it('Data Explorer row plays the rotation clip', () => {
+    const row = explorer();
+    const video = row.querySelector('.media video')!;
+    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/explorer-rotation.mp4');
+    expect(video.getAttribute('poster')).toBeTruthy();
     expect(row.querySelector('.media-placeholder')).toBeNull();
     expect(row.querySelector('.body')?.text).toMatch(/rotation/i);
+    const clip = join(DIST, 'clips/explorer-rotation.mp4');
+    expect(existsSync(clip)).toBe(true);
+    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
+  });
+
+  it('Data Explorer row has an Overview and Charts gallery that opens full size', () => {
+    const items = explorer().querySelectorAll('.gallery figure');
+    expect(items.map((f) => f.querySelector('figcaption')?.text.trim().split(':')[0])).toEqual(['Overview', 'Charts']);
+    for (const f of items) {
+      const a = f.querySelector('a')!;
+      expect(a.getAttribute('href')).toMatch(/\.(png|jpg|webp)$/);
+      expect(a.querySelector('img')?.getAttribute('alt')).toBeTruthy();
+    }
   });
 });
 

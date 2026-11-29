@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Media from './Media.astro';
 
 interface Props {
@@ -19,6 +20,20 @@ const d = entry.data;
     <h3>{d.title}</h3>
     <div class="body"><Content /></div>
   </div>
+  {
+    d.gallery && (
+      <div class="gallery">
+        {d.gallery.map((g) => (
+          <figure>
+            <a href={g.image.src} target="_blank" rel="noopener">
+              <Image src={g.image} alt={g.alt} widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 540px" loading="lazy" />
+            </a>
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
 </article>
 
 <style>
@@ -37,9 +52,28 @@ const d = entry.data;
   }
   .body { color: var(--muted); font-size: 1.02rem; }
   .body :global(p) { margin: 0; }
+  .gallery {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: -16px;
+  }
+  figure { margin: 0; }
+  figure a {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  figure a:hover { border-color: #4a9eff66; transform: translateY(-2px); }
+  figure :global(img) { width: 100%; height: auto; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 0.88rem; }
 
   @media (max-width: 760px) {
     .feature-row, .feature-row.flip { grid-template-columns: 1fr; gap: 22px; }
     .feature-row .text, .feature-row.flip .text { order: -1; }
+    .gallery { grid-template-columns: 1fr; margin-top: 0; }
   }
 </style>

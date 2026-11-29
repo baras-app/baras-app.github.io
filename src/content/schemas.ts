@@ -15,6 +15,10 @@ export const featureSchema = (image: ImageHelper) =>
     alt: z.string(),
     /** Shown in the placeholder box until a screenshot or clip exists */
     placeholder: z.string(),
+    /** Extra screenshots shown small under the row; each opens full size */
+    gallery: z
+      .array(z.object({ image: image(), alt: z.string(), caption: z.string() }))
+      .optional(),
   });
 
 export const installSchema = z.object({
