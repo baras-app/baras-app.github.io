@@ -138,6 +138,15 @@ describe('features', () => {
   });
 });
 
+describe('feature media', () => {
+  it('Data Explorer row shows the rotation screenshot', () => {
+    const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Data Explorer')!;
+    expect(row.querySelector('.media img')).not.toBeNull();
+    expect(row.querySelector('.media-placeholder')).toBeNull();
+    expect(row.querySelector('.body')?.text).toMatch(/rotation/i);
+  });
+});
+
 describe('feature matrix', () => {
   it('sits above the feature rows, in four groups', () => {
     const section = page('').querySelector('#features')!;
