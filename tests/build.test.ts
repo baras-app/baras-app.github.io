@@ -36,6 +36,18 @@ describe('layout', () => {
     expect(footer.text).toContain('MIT');
   });
 
+  it.each(['', 'guides', '404.html'])('footer carries the repo disclaimer on /%s', (path) => {
+    const text = page(path).querySelector('footer .disclaimer')!.text.replace(/\s+/g, ' ');
+    expect(text).toContain(
+      'BARAS is a fan-made project and is not affiliated with, endorsed by, or connected to Electronic Arts Inc., Broadsword Online Games Inc., or Lucasfilm Ltd.',
+    );
+    expect(text).toContain(
+      'Star Wars: The Old Republic and all related properties, including logos, character names, and game assets, are trademarks or registered trademarks of Lucasfilm Ltd. and/or Electronic Arts Inc.',
+    );
+    expect(text).toContain('This project is provided free of charge for personal, non-commercial use only.');
+    expect(text).not.toContain('Broadhaven');
+  });
+
   it('404 page', () => {
     expect(exists('404.html')).toBe(true);
     expect(page('404.html').querySelector('main a[href="/"]')).not.toBeNull();

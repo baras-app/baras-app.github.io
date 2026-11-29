@@ -13,10 +13,21 @@ const year = new Date().getFullYear();
       {hasGuides && <a href="/guides/">Guides</a>}
       <a href="https://github.com/baras-app/baras/releases">Releases</a>
     </div>
-    <p class="credit">
-      © {year} BARAS contributors · MIT License<br />
-      BARAS is a fan project and is not affiliated with EA or Broadhaven.
+    <p class="credit">© {year} BARAS contributors · MIT License</p>
+  </div>
+  <!-- Kept word for word with the Disclaimer section of the BARAS repo README. -->
+  <div class="container">
+  <div class="disclaimer">
+    <p>
+      BARAS is a fan-made project and is not affiliated with, endorsed by, or connected to Electronic Arts Inc.,
+      Broadsword Online Games Inc., or Lucasfilm Ltd.
     </p>
+    <p>
+      Star Wars: The Old Republic and all related properties, including logos, character names, and game assets, are
+      trademarks or registered trademarks of Lucasfilm Ltd. and/or Electronic Arts Inc.
+    </p>
+    <p>This project is provided free of charge for personal, non-commercial use only.</p>
+  </div>
   </div>
 </footer>
 
@@ -38,4 +49,12 @@ const year = new Date().getFullYear();
   .links a { color: var(--muted); }
   .links a:hover { color: var(--text); }
   .credit { margin: 0; line-height: 1.7; }
+  .disclaimer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+  .disclaimer p { margin: 0 0 6px; max-width: 72ch; }
 </style>
