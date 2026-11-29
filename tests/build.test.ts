@@ -76,6 +76,19 @@ describe('features', () => {
   });
 });
 
+describe('install', () => {
+  it('install section', () => {
+    const section = page('').querySelector('#install')!;
+    const panels = section.querySelectorAll('section.tab-panel');
+    expect(panels.map((p) => p.querySelector('h3')?.text.trim())).toEqual(['Windows', 'macOS', 'Linux']);
+    expect(panels.some((p) => p.hasAttribute('hidden'))).toBe(false);
+    expect(panels[0].querySelector('a[href="/#unsigned-warnings"]')).not.toBeNull();
+    expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
+    expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
+    expect(section.querySelector('.first-launch')?.text).toMatch(/combat logging/i);
+  });
+});
+
 describe('redirects', () => {
   it.each(REDIRECTS)('%s → %s', (from, to) => {
     expect(exists(from), from).toBe(true);

@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+  platform?: 'windows' | 'macos' | 'linux';
+}
+const { label, platform } = Astro.props;
+---
+
+<section class="tab-panel" data-label={label} data-platform={platform}>
+  <h3 class="tab-heading">{label}</h3>
+  <slot />
+</section>

@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { z } from 'astro/zod';
 import Media from '../src/components/Media.astro';
+import Tabs from '../src/components/Tabs.astro';
+import TabPanel from '../src/components/TabPanel.astro';
 import { featureSchema } from '../src/content/schemas';
 
 async function render(component: any, props: Record<string, unknown> = {}, slots?: Record<string, string>) {
@@ -38,5 +40,17 @@ describe('Media', () => {
     const base = { title: 't', eyebrow: 'e', order: 1, alt: 'a', placeholder: 'p' };
     expect(schema.safeParse({ ...base, video: 'x.mp4' }).success).toBe(false);
     expect(schema.safeParse({ ...base, video: '/clips/x.mp4' }).success).toBe(true);
+  });
+});
+
+describe('Tabs', () => {
+  it('renders every panel visible without JS', async () => {
+    const panels = await Promise.all(
+      ['Windows', 'macOS', 'Linux'].map((label) => render(TabPanel, { label }, { default: `<p>${label} body</p>` })),
+    );
+    const html = await render(Tabs, { syncKey: 'os' }, { default: panels.join('') });
+    expect(html.match(/<section[^>]*class="[^"]*tab-panel/g)?.length).toBe(3);
+    expect(html).not.toMatch(/<section[^>]*\bhidden\b/);
+    for (const label of ['Windows', 'macOS', 'Linux']) expect(html).toMatch(new RegExp(`<h3[^>]*>${label}</h3>`));
   });
 });

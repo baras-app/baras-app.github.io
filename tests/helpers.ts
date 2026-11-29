@@ -19,7 +19,8 @@ export function raw(path: string): string {
 }
 
 export function page(path: string): HTMLElement {
-  return parse(raw(path));
+  // Parse <pre> as normal markup so code blocks expose their text.
+  return parse(raw(path), { blockTextElements: { script: true, style: true } });
 }
 
 export const RELEASES_URL = 'https://github.com/baras-app/baras/releases/latest';
