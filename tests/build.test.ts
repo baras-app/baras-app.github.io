@@ -116,7 +116,7 @@ describe('install', () => {
     const warning = windows.querySelector('aside.callout[data-kind="warning"]')!;
     expect(warning.text).toMatch(/antivirus/i);
     expect(warning.text).toContain('Trojan');
-    expect(windows.innerHTML.indexOf('callout')).toBeLessThan(windows.innerHTML.indexOf('<ol'));
+    expect(windows.innerHTML.indexOf('callout')).toBeGreaterThan(windows.innerHTML.lastIndexOf('</ol>'));
     expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
     expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
     expect(section.querySelector('.first-launch')?.text).toMatch(/combat logging/i);
