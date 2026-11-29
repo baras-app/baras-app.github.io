@@ -1,0 +1,45 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+
+interface Props {
+  entry: CollectionEntry<'features'>;
+  flip: boolean;
+}
+
+const { entry, flip } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<article class:list={['feature-row', { flip }]}>
+  <Media image={d.image} video={d.video} alt={d.alt} ratio="16/10" placeholder={d.placeholder} />
+  <div class="text">
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h3>{d.title}</h3>
+    <div class="body"><Content /></div>
+  </div>
+</article>
+
+<style>
+  .feature-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .feature-row.flip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .feature-row.flip .text { order: -1; }
+  h3 {
+    font-size: 1.55rem;
+    letter-spacing: -0.015em;
+    margin: 0.35rem 0 0.7rem;
+  }
+  .body { color: var(--muted); font-size: 1.02rem; }
+  .body :global(p) { margin: 0; }
+
+  @media (max-width: 760px) {
+    .feature-row, .feature-row.flip { grid-template-columns: 1fr; gap: 22px; }
+    .feature-row .text, .feature-row.flip .text { order: -1; }
+  }
+</style>

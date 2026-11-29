@@ -1,11 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import FeatureStrip from '../components/FeatureStrip.astro';
+
+const features = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base>
   <Hero />
-  <section id="features" class="container section"></section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h2 class="section-title">Everything you want from a parser, in one app.</h2>
+      <div class="rows">
+        {features.map((entry, i) => <FeatureRow entry={entry} flip={i % 2 === 1} />)}
+      </div>
+      <FeatureStrip />
+    </div>
+  </section>
+
   <section id="install" class="container section"></section>
   <section id="faq" class="container section"></section>
 </Base>
+
+<style>
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+    margin: 48px 0 72px;
+  }
+  @media (max-width: 760px) {
+    .rows { gap: 56px; margin: 32px 0 48px; }
+  }
+</style>

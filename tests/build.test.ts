@@ -59,6 +59,23 @@ describe('hero', () => {
   });
 });
 
+describe('features', () => {
+  it('features section', () => {
+    const section = page('').querySelector('#features')!;
+    const rows = section.querySelectorAll('.feature-row');
+    expect(rows.map((r) => r.querySelector('h3')?.text.trim())).toEqual([
+      'Overlays',
+      'Encounter timers',
+      'Effects & raid frames',
+      'History & Data Explorer',
+    ]);
+    expect(rows.map((r) => r.classList.contains('flip'))).toEqual([false, true, false, true]);
+    expect(rows.every((r) => r.querySelector('.media'))).toBe(true);
+    expect(section.querySelector('.feature-strip')?.text).toContain('Parsely');
+    expect(section.text).not.toMatch(/\b\d+\s+overlays\b/i);
+  });
+});
+
 describe('redirects', () => {
   it.each(REDIRECTS)('%s → %s', (from, to) => {
     expect(exists(from), from).toBe(true);

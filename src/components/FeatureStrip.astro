@@ -1,0 +1,41 @@
+---
+const items = [
+  { icon: 'M13 2 4 14h7l-1 8 9-12h-7l1-8z', label: 'Fast & lightweight' },
+  { icon: 'M12 16V4m0 0-4 4m4-4 4 4M5 20h14', label: 'One-click Parsely upload' },
+  { icon: 'M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3', label: 'Automatic log cleanup & archiving' },
+  { icon: 'M3 5h18v11H3zM8 20h8M12 16v4', label: 'Windows, macOS & Linux' },
+  { icon: 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14', label: 'Free & open source' },
+];
+---
+
+<ul class="feature-strip">
+  {
+    items.map((i) => (
+      <li>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={i.icon} />
+        </svg>
+        {i.label}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .feature-strip {
+    list-style: none;
+    margin: 0;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  li { display: flex; align-items: center; gap: 8px; }
+  svg { color: var(--accent); flex: none; }
+</style>
