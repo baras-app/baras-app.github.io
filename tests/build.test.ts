@@ -110,6 +110,9 @@ describe('install', () => {
     expect(panels.map((p) => p.querySelector('h3')?.text.trim())).toEqual(['Windows', 'macOS', 'Linux']);
     expect(panels.some((p) => p.hasAttribute('hidden'))).toBe(false);
     expect(panels[0].querySelector('a[href="/#unsigned-warnings"]')).not.toBeNull();
+    const windows = panels[0];
+    expect(windows.querySelectorAll('img').length).toBe(2);
+    for (const label of ['Keep', 'Keep anyway', 'More info', 'Run anyway']) expect(windows.text).toContain(label);
     expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
     expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
     expect(section.querySelector('.first-launch')?.text).toMatch(/combat logging/i);
