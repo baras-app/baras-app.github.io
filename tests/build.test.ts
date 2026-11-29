@@ -137,14 +137,34 @@ describe('feature matrix', () => {
     expect(matrix).not.toBeNull();
     expect(section.innerHTML.indexOf('feature-matrix')).toBeLessThan(section.innerHTML.indexOf('feature-row'));
     const groups = matrix.querySelectorAll('.matrix-group');
-    expect(groups.map((g) => g.querySelector('h3')?.text.trim())).toEqual(['Live', 'Raiding', 'Analysis', 'Your data']);
+    expect(groups.map((g) => g.querySelector('h3')?.text.trim())).toEqual([
+      'Overlays',
+      'Timers & effects',
+      'History & stats',
+      'Logs & characters',
+    ]);
     for (const g of groups) expect(g.querySelectorAll('li').length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('lead line under the Features heading', () => {
+    expect(page('').querySelector('#features .section-lead')?.text).toContain('most complete timer and effects system');
   });
 
   it('names no other parser', () => {
     const text = page('').querySelector('.feature-matrix')!.text;
     expect(text).not.toMatch(/starparse|orbs/i);
-    for (const item of ['Parsely', 'Windows, macOS & Linux', 'No telemetry', 'open source']) expect(text).toContain(item);
+    for (const item of ['30+ customizable overlays', 'alacrity', '1,000+', 'trigger types', 'Replay', 'GCD', 'PvP', 'lockouts', 'tag']) {
+      expect(text).toContain(item);
+    }
+    // Generic parser basics aren't the pitch.
+    expect(text).not.toMatch(/threat meters|boss health bars/i);
+  });
+
+  it('app-wide points sit under the groups', () => {
+    const footer = page('').querySelector('.feature-matrix .matrix-footer')!.text;
+    for (const item of ['22 themes', 'Colorblind', 'scaling', 'Windows, macOS & Linux', 'No telemetry', 'open source']) {
+      expect(footer).toContain(item);
+    }
   });
 });
 

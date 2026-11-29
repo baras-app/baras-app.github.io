@@ -2,49 +2,58 @@
 // Everything BARAS includes, at a glance. Keep each line short and true for the current release.
 const groups = [
   {
-    title: 'Live',
+    title: 'Overlays',
     items: [
       '30+ customizable overlays',
-      'DPS, healing, damage taken & threat meters',
-      'Raid frames with HoTs & debuffs',
-      'Effect, cooldown & DoT trackers',
-      'Boss health bars',
-      'Layout profiles per character or role',
+      'Size, look and contents of each one, your way',
+      'Profiles that swap automatically with your role',
+      'Raid frames that read your group\'s names and fill themselves in',
+      'HoT and DoT timings adjusted for your alacrity',
     ],
   },
   {
-    title: 'Raiding',
+    title: 'Timers & effects',
     items: [
       '1,000+ built-in boss timers',
-      'Phases, counters & audio alerts',
-      'Boss notes overlay',
-      'Boss cast prediction (Ability Queue)',
-      'Operation timer that starts itself',
-      'Edit any timer, or add your own fights',
+      '28 trigger types, combinable',
+      'Timers that chain off other timers',
+      'Tracks phases, counters and boss HP as the fight goes',
+      'Effect tracking that handles defensives and procs, not just durations',
+      'Edit any of it, or build new fights yourself',
     ],
   },
   {
-    title: 'Analysis',
+    title: 'History & stats',
     items: [
       'Replay every pull on the real map',
       '13 Data Explorer views',
-      'Death recaps with defensives used',
-      'Rotation & ability usage',
+      'Per-boss statistics across all your pulls',
+      'Timeline summaries and whole-run recaps for raids and flashpoints',
+      'Dummy parses with GCD analysis',
+      'PvP history and statistics',
       'Parsely percentiles & one-click upload',
-      'PvP matches too',
     ],
   },
   {
-    title: 'Your data',
+    title: 'Logs & characters',
     items: [
       'Every pull indexed, back to your first log',
+      'Search, tag, favorite and add notes to logs',
+      'A calendar of every day you logged',
+      'Compress and archive old logs to save space',
+      'Character roster with lockouts and crew skills',
       'Survives character swaps & instance resets',
-      'Automatic log compression',
-      'Windows, macOS & Linux',
-      'No telemetry, ever',
-      'Free & open source',
     ],
   },
+];
+
+const appWide = [
+  '22 themes',
+  'Colorblind-friendly options',
+  'Interface scaling',
+  'Windows, macOS & Linux',
+  'No telemetry, ever',
+  'Free & open source',
 ];
 ---
 
@@ -66,6 +75,14 @@ const groups = [
       </div>
     ))
   }
+  <p class="matrix-footer">
+    {appWide.map((item, i) => (
+      <>
+        {i > 0 && <span class="dot" aria-hidden="true">·</span>}
+        <span>{item}</span>
+      </>
+    ))}
+  </p>
 </div>
 
 <style>
@@ -78,6 +95,19 @@ const groups = [
     border-radius: var(--radius);
     overflow: hidden;
   }
+  .matrix-footer {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px 20px;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .matrix-footer .dot { color: var(--faint); }
   .matrix-group {
     background: var(--bg);
     padding: 20px 20px 22px;

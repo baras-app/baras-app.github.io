@@ -117,3 +117,10 @@ kbd {
   .section { padding: 52px 0; }
   .container { padding: 0 18px; }
 }
+
+.section-lead {
+  max-width: 44em;
+  margin: -0.4rem 0 1.8rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
