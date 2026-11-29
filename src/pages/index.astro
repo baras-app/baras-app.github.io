@@ -6,6 +6,7 @@ import FeatureRow from '../components/FeatureRow.astro';
 import FeatureStrip from '../components/FeatureStrip.astro';
 import Tabs from '../components/Tabs.astro';
 import TabPanel from '../components/TabPanel.astro';
+import Faq from '../components/Faq.astro';
 import { render } from 'astro:content';
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
@@ -48,7 +49,17 @@ const install = await Promise.all(
       </p>
     </div>
   </section>
-  <section id="faq" class="container section"></section>
+  <section id="faq" class="section">
+    <div class="container narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title">Questions, answered.</h2>
+      <Faq />
+      <p class="more-help">
+        Still stuck? Ask on <a href="https://discord.gg/zmtkYkhSM4">Discord</a> or open an issue on
+        <a href="https://github.com/baras-app/baras/issues">GitHub</a>.
+      </p>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -67,6 +78,7 @@ const install = await Promise.all(
     color: var(--muted);
   }
   .first-launch strong { color: var(--text); }
+  .more-help { margin: 32px 0 0; color: var(--faint); }
   .rows {
     display: flex;
     flex-direction: column;

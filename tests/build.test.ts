@@ -89,6 +89,36 @@ describe('install', () => {
   });
 });
 
+describe('faq', () => {
+  const QUESTIONS = [
+    'What operating systems does BARAS support?',
+    'Is this against the SWTOR Terms of Service?',
+    'How does BARAS interact with my machine? Is it safe to use?',
+    "I get warnings that this application isn't trusted on Windows/macOS. Why?",
+    'SWTOR crashed — will timers still run?',
+    'Do timers continue working even if I die?',
+    "Certain timers don't seem to be showing up, even though other timers are working in the same fight. Why?",
+    'Timers seem to be firing too early or too late or de-syncing. Why?',
+    'A specific timer seems to be misconfigured. What do I do?',
+    'What does alacrity do? Why can I set it in the application?',
+    'Is GNOME supported?',
+    "The application won't work on my Linux distribution!",
+  ];
+
+  it('faq section', () => {
+    const section = page('').querySelector('#faq')!;
+    const summaries = section.querySelectorAll('details > summary').map((s) => s.text.trim());
+    expect(summaries).toEqual(QUESTIONS);
+    expect(section.querySelector('details#unsigned-warnings')).not.toBeNull();
+    const dead = section
+      .querySelectorAll('a')
+      .map((a) => a.getAttribute('href') ?? '')
+      .filter((h) => /^\/(getting-started|troubleshooting|features|reference|configuration)/.test(h));
+    expect(dead).toEqual([]);
+    expect(section.text).not.toContain(':::');
+  });
+});
+
 describe('redirects', () => {
   it.each(REDIRECTS)('%s → %s', (from, to) => {
     expect(exists(from), from).toBe(true);
