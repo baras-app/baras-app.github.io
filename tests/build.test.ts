@@ -136,6 +136,18 @@ describe('faq', () => {
     expect(groups).toEqual(['Getting started', 'General', 'Switching to BARAS', 'Timers', 'Effects', 'Linux']);
   });
 
+  it('settings answers use the in-game labels and show a screenshot', () => {
+    const doc = page('');
+    const noData = doc.querySelector('details#no-data')!;
+    expect(noData.text).toContain('Enable combat logging to file');
+    expect(noData.querySelector('img')).not.toBeNull();
+    const overlays = doc.querySelector('details#overlays-hidden')!;
+    expect(overlays.text).toContain('Full Screen Exclusive mode');
+    expect(overlays.text).toContain('Fullscreen (Windowed)');
+    expect(overlays.querySelector('img')).not.toBeNull();
+    expect(doc.querySelector('.first-launch')?.text).toContain('Enable combat logging to file');
+  });
+
   it('help goes to Discord, not GitHub issues', () => {
     const doc = page('');
     for (const id of ['report-bug', 'misconfigured-timer']) {
