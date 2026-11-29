@@ -19,7 +19,7 @@ All text is Markdown. You shouldn't need to touch layout code to change what the
 | Headline, pitch | `src/components/Hero.astro` |
 | Numbers band | `src/components/Stats.astro` |
 | Feature rows | `src/content/features/*.md` (one file per row, sorted by `order`) |
-| Small feature strip | `src/components/FeatureStrip.astro` |
+| Feature checklist (top of Features) | `src/components/FeatureMatrix.astro` |
 | Install steps | `src/content/install/` (one file per OS tab) |
 | FAQ | `src/content/faq/*.md` (one file per question; the file name is the link anchor, e.g. `/#unsigned-warnings`) |
 | Guides | `src/content/guides/*.mdx` |

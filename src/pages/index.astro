@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Stats from '../components/Stats.astro';
 import FeatureRow from '../components/FeatureRow.astro';
-import FeatureStrip from '../components/FeatureStrip.astro';
+import FeatureMatrix from '../components/FeatureMatrix.astro';
 import Tabs from '../components/Tabs.astro';
 import TabPanel from '../components/TabPanel.astro';
 import Faq from '../components/Faq.astro';
@@ -25,10 +25,10 @@ const install = await Promise.all(
     <div class="container">
       <p class="eyebrow">Features</p>
       <h2 class="section-title">Everything you want from a parser, in one app.</h2>
+      <FeatureMatrix />
       <div class="rows">
         {features.map((entry, i) => <FeatureRow entry={entry} flip={i % 2 === 1} />)}
       </div>
-      <FeatureStrip />
     </div>
   </section>
 

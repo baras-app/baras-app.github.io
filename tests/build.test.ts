@@ -125,8 +125,26 @@ describe('features', () => {
     ]);
     expect(rows.map((r) => r.classList.contains('flip'))).toEqual([false, true, false, true, false, true]);
     expect(rows.every((r) => r.querySelector('.media'))).toBe(true);
-    expect(section.querySelector('.feature-strip')?.text).toContain('Parsely');
+    expect(section.querySelector('.feature-strip')).toBeNull();
     expect(section.text).not.toMatch(/\b\d+\s+overlays\b/i);
+  });
+});
+
+describe('feature matrix', () => {
+  it('sits above the feature rows, in four groups', () => {
+    const section = page('').querySelector('#features')!;
+    const matrix = section.querySelector('.feature-matrix')!;
+    expect(matrix).not.toBeNull();
+    expect(section.innerHTML.indexOf('feature-matrix')).toBeLessThan(section.innerHTML.indexOf('feature-row'));
+    const groups = matrix.querySelectorAll('.matrix-group');
+    expect(groups.map((g) => g.querySelector('h3')?.text.trim())).toEqual(['Live', 'Raiding', 'Analysis', 'Your data']);
+    for (const g of groups) expect(g.querySelectorAll('li').length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('names no other parser', () => {
+    const text = page('').querySelector('.feature-matrix')!.text;
+    expect(text).not.toMatch(/starparse|orbs/i);
+    for (const item of ['Parsely', 'Windows, macOS & Linux', 'No telemetry', 'open source']) expect(text).toContain(item);
   });
 });
 
