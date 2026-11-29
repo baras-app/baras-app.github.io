@@ -58,6 +58,14 @@ describe('hero', () => {
     expect(hero.querySelector('h1')?.text.trim()).toBe('The endgame of SWTOR parsers.');
   });
 
+  it('mascot sits above the headline', () => {
+    const copy = page('').querySelector('.hero .copy')!;
+    const mascot = copy.querySelector('img.mascot')!;
+    expect(mascot).not.toBeNull();
+    expect(mascot.getAttribute('loading')).not.toBe('lazy');
+    expect(copy.innerHTML.indexOf('mascot')).toBeLessThan(copy.innerHTML.indexOf('<h1'));
+  });
+
   it('trust line links to the Terms of Service answer', () => {
     const doc = page('');
     const trust = doc.querySelector('.hero .trust')!;
