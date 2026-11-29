@@ -1,0 +1,80 @@
+---
+import { existsSync } from 'node:fs';
+import type { ImageMetadata } from 'astro';
+import Download from './Download.astro';
+import Media from './Media.astro';
+
+// Drop src/assets/screenshots/hero.png (and optionally public/clips/hero.mp4) in place to replace the placeholder.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/hero.{png,jpg,jpeg,webp}', { eager: true });
+const heroImage = Object.values(shots)[0]?.default;
+const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : undefined;
+---
+
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container grid">
+    <div class="copy">
+      <p class="eyebrow hero-eyebrow">SWTOR combat log parser</p>
+      <h1>Every fight, measured.</h1>
+      <p class="pitch">
+        Live overlays, built-in raid timers and a searchable history of every pull,
+        for Star Wars: The Old Republic.
+      </p>
+      <Download />
+    </div>
+    <Media
+      class="hero-media"
+      image={heroImage}
+      video={heroVideo}
+      alt="BARAS overlays running over SWTOR during a raid boss fight"
+      ratio="16/9"
+      placeholder="In-game screenshot with BARAS overlays running"
+      eager
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 84px 0 92px;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 75% at 76% 45%, #4a9eff26 0%, transparent 70%),
+      radial-gradient(35% 50% at 8% 0%, #c9a22712 0%, transparent 70%);
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-eyebrow { color: var(--accent-bright); }
+  h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0.6rem 0 1rem;
+  }
+  .pitch {
+    color: var(--muted);
+    font-size: 1.12rem;
+    max-width: 30em;
+    margin: 0;
+  }
+  .hero :global(.hero-media) {
+    border-color: #4a9eff40;
+    box-shadow: 0 24px 60px #000b, 0 0 48px #4a9eff22;
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding: 48px 0 60px; }
+    .grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>

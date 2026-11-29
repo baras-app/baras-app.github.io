@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { page, raw, exists, DISCORD_URL, GITHUB_URL } from './helpers';
+import { page, raw, exists, DISCORD_URL, GITHUB_URL, RELEASES_URL } from './helpers';
 
 const REDIRECTS: [string, string][] = [
   ['getting-started/installation', '/#install'],
@@ -40,6 +40,22 @@ describe('layout', () => {
   it('404 page', () => {
     expect(exists('404.html')).toBe(true);
     expect(page('404.html').querySelector('main a[href="/"]')).not.toBeNull();
+  });
+});
+
+describe('hero', () => {
+  it('download fallback', () => {
+    const doc = page('');
+    const links = doc.querySelectorAll('a.dl-primary, a.dl-alt');
+    expect(links.length).toBe(4);
+    for (const a of links) expect(a.getAttribute('href')).toBe(RELEASES_URL);
+    expect(doc.querySelector('.dl-version')?.text.trim()).toBe('');
+  });
+
+  it('hero shows placeholder until a screenshot exists', () => {
+    const hero = page('').querySelector('.hero')!;
+    expect(hero.querySelector('.media')).not.toBeNull();
+    expect(hero.querySelector('h1')).not.toBeNull();
   });
 });
 
