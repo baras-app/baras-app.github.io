@@ -84,6 +84,15 @@ The image at the top of the page is picked up automatically from `src/assets/scr
 video: /clips/overlays.mp4
 ```
 
+**Gallery:** a feature row can show extra screenshots in a small strip underneath. Each one opens full size when clicked.
+
+```md
+gallery:
+  - image: ../../assets/screenshots/explorer-overview.png
+    alt: What the screenshot shows, for screen readers
+    caption: "Overview: every player's numbers at a glance"
+```
+
 To convert a raw screen capture (keep clips short, ideally under ~4 MB):
 
 ```bash
