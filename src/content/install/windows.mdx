@@ -1,0 +1,29 @@
+---
+label: Windows
+platform: windows
+order: 1
+---
+
+import Callout from '../../components/Callout.astro';
+
+<Callout kind="warning" title="Your antivirus may flag BARAS as a Trojan. It isn't one.">
+
+Because BARAS isn't code-signed, Windows Defender and other antivirus programs sometimes flag it as a Trojan or other malware. This is a false positive: antivirus software is suspicious of any new program that isn't signed. BARAS is [open source](https://github.com/baras-app/baras), so anyone can read exactly what it does.
+
+Only download BARAS from this site or its [GitHub releases page](https://github.com/baras-app/baras/releases). If your antivirus quarantines it, restore it from quarantine (in Windows Security, that's **Protection history**) and allow it.
+
+</Callout>
+
+Your browser and Windows will also warn you a few times before BARAS runs ([why?](/#unsigned-warnings)). Here's how to get past each warning.
+
+1. Download the `.exe` installer with the button at the top of the page.
+2. If your browser says the file isn't commonly downloaded, open the **⋯** menu next to it and choose **Keep**.
+
+   ![The Edge downloads panel with the menu open next to the BARAS installer and "Keep" highlighted](../../assets/install/edge-keep.png)
+
+3. If a "Make sure you trust…" box appears, click the arrow next to **Delete**, then **Keep anyway**.
+
+   ![The Microsoft Defender SmartScreen download prompt, with the arrow next to Delete and "Keep anyway" marked 1 and 2](../../assets/install/edge-keep-anyway.png)
+
+4. Run the installer. If a blue "Windows protected your PC" window appears, click **More info**, then **Run anyway**.
+5. Follow the installer. BARAS appears in the Start menu when it's done.

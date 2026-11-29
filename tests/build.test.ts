@@ -113,6 +113,10 @@ describe('install', () => {
     const windows = panels[0];
     expect(windows.querySelectorAll('img').length).toBe(2);
     for (const label of ['Keep', 'Keep anyway', 'More info', 'Run anyway']) expect(windows.text).toContain(label);
+    const warning = windows.querySelector('aside.callout[data-kind="warning"]')!;
+    expect(warning.text).toMatch(/antivirus/i);
+    expect(warning.text).toContain('Trojan');
+    expect(windows.innerHTML.indexOf('callout')).toBeLessThan(windows.innerHTML.indexOf('<ol'));
     expect(panels[1].text).toContain('xattr -dr com.apple.quarantine /Applications/BARAS.app');
     expect(panels[2].text).toContain('WEBKIT_DISABLE_DMABUF_RENDERER=1');
     expect(section.querySelector('.first-launch')?.text).toMatch(/combat logging/i);
@@ -167,6 +171,12 @@ describe('faq', () => {
     const oldLogs = doc.querySelector('details#old-logs')!.text;
     expect(oldLogs).toContain('first launch');
     expect(oldLogs).toContain('Scan new logs at startup');
+  });
+
+  it('unsigned answer covers antivirus false positives', () => {
+    const answer = page('').querySelector('details#unsigned-warnings')!.text;
+    expect(answer).toMatch(/antivirus/i);
+    expect(answer).toContain('Trojan');
   });
 
   it('help goes to Discord, not GitHub issues', () => {

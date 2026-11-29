@@ -8,7 +8,7 @@ const features = defineCollection({
 });
 
 const install = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/install' }),
+  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/install' }),
   schema: installSchema,
 });
 

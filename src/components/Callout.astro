@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind?: 'note' | 'tip';
+  kind?: 'note' | 'tip' | 'warning';
   title?: string;
 }
 const { kind = 'note', title } = Astro.props;
@@ -20,6 +20,11 @@ const { kind = 'note', title } = Astro.props;
     border-radius: 0 8px 8px 0;
     color: var(--muted);
   }
+  .callout[data-kind='warning'] {
+    border-left-color: #f08a3e;
+    background: #f08a3e14;
+  }
+  .callout[data-kind='warning'] .callout-title { color: #ffb37a; }
   .callout[data-kind='tip'] {
     border-left-color: var(--gold);
     background: #c9a2270d;
