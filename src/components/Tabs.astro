@@ -15,7 +15,7 @@ const { syncKey, autoSelectPlatform = false } = Astro.props;
 <script>
   import { detectPlatform } from './download';
 
-  const platform = detectPlatform(navigator.userAgent);
+  const platform = detectPlatform(navigator.userAgent, { maxTouchPoints: navigator.maxTouchPoints });
   const groups = document.querySelectorAll<HTMLElement>('.tabs');
 
   function storageGet(key: string) {

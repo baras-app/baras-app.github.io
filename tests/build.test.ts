@@ -4,7 +4,6 @@ import { page, raw, exists, DISCORD_URL, GITHUB_URL, RELEASES_URL } from './help
 const REDIRECTS: [string, string][] = [
   ['getting-started/installation', '/#install'],
   ['getting-started/quick-start', '/#install'],
-  ['troubleshooting/faq', '/#faq'],
   ['getting-started/file-locations', '/guides/file-locations/'],
   ['contact', '/'],
   ...['overview', 'data-explorer', 'rotation-analyzer', 'overlays', 'overlay-profiles', 'encounter-builder', 'effects-tracker', 'parsely-upload']
@@ -40,6 +39,7 @@ describe('layout', () => {
   it('404 page', () => {
     expect(exists('404.html')).toBe(true);
     expect(page('404.html').querySelector('main a[href="/"]')).not.toBeNull();
+    expect(page('404.html').querySelector('main a[href="/guides/"]')).not.toBeNull();
   });
 });
 
@@ -152,6 +152,14 @@ describe('meta', () => {
     expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
     expect(head.querySelector('link[rel="icon"]')).not.toBeNull();
     expect(head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://baras-app.github.io/');
+  });
+});
+
+describe('old FAQ link keeps its anchor', () => {
+  it('troubleshooting/faq forwards the hash', () => {
+    const html = raw('troubleshooting/faq');
+    expect(html).toContain("location.replace('/' + (location.hash || '#faq'))");
+    expect(html).toContain('url=/#faq"');
   });
 });
 

@@ -7,7 +7,7 @@ import mdx from "@astrojs/mdx";
 const oldPages = {
   "/getting-started/installation": "/#install",
   "/getting-started/quick-start": "/#install",
-  "/troubleshooting/faq": "/#faq",
+  // "/troubleshooting/faq" is a page (src/pages/troubleshooting/faq.astro) so it can keep #anchors.
   "/getting-started/file-locations": "/guides/file-locations/",
   "/contact": "/",
 };

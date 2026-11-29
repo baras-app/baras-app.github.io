@@ -29,11 +29,13 @@ const platforms = [
 </div>
 
 <script>
-  import { API_URL, PLATFORM_LABEL, detectPlatform, findAsset, type Desktop, type ReleaseAsset } from './download';
+  import { API_URL, PLATFORM_LABEL, detectBrowserPlatform, findAsset, type Desktop, type ReleaseAsset } from './download';
 
   const root = document.querySelector<HTMLElement>('[data-download]');
-  if (root) {
-    const platform = detectPlatform(navigator.userAgent);
+  if (root) init(root);
+
+  async function init(root: HTMLElement) {
+    const platform = await detectBrowserPlatform();
     const primary = root.querySelector<HTMLAnchorElement>('.dl-primary')!;
     const label = primary.querySelector('.dl-label')!;
     const alts = root.querySelectorAll<HTMLAnchorElement>('.dl-alt');

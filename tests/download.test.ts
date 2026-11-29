@@ -25,6 +25,21 @@ describe('detectPlatform', () => {
   });
 });
 
+describe('detectPlatform hardware hints', () => {
+  it('iPadOS desktop-mode UA with touch is other', () => {
+    expect(detectPlatform(UA.mac, { maxTouchPoints: 5 })).toBe('other');
+  });
+  it('real Mac with no touch stays macos', () => {
+    expect(detectPlatform(UA.mac, { maxTouchPoints: 0 })).toBe('macos');
+  });
+  it('Intel Mac reported by Client Hints is other', () => {
+    expect(detectPlatform(UA.mac, { architecture: 'x86' })).toBe('other');
+  });
+  it('Apple Silicon reported by Client Hints stays macos', () => {
+    expect(detectPlatform(UA.mac, { architecture: 'arm' })).toBe('macos');
+  });
+});
+
 describe('findAsset', () => {
   const asset = (name: string) => ({ name, browser_download_url: `https://dl/${name}` });
   const assets = [
