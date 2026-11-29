@@ -55,7 +55,7 @@ describe('hero', () => {
   it('hero shows placeholder until a screenshot exists', () => {
     const hero = page('').querySelector('.hero')!;
     expect(hero.querySelector('.media')).not.toBeNull();
-    expect(hero.querySelector('h1')).not.toBeNull();
+    expect(hero.querySelector('h1')?.text.trim()).toBe('The endgame of SWTOR parsers.');
   });
 
   it('trust line links to the Terms of Service answer', () => {
@@ -70,7 +70,8 @@ describe('hero', () => {
   it('stats band', () => {
     const stats = page('').querySelector('.stats-band')!;
     const values = stats.querySelectorAll('.stat-value').map((v) => v.text.trim());
-    expect(values).toEqual(['~1 s', '<300 MB', '1,000+', '13']);
+    expect(values).toEqual(['~1 s', '<300 MB', '1,000+', '30+']);
+    expect(stats.text).toContain('customizable overlays');
     expect(stats.querySelector('.stats-note')?.text).toContain('32-core');
   });
 });
