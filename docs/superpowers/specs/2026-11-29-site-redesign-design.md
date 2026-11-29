@@ -46,6 +46,8 @@ Install help and the FAQ go below the downloads, for the people who need them.
 - Layout direction B: a short intro with text beside a screenshot, then alternating feature rows, each with its own screenshot.
 - Colors: match the app's palette, in the "sleeker" variant (see Visual style).
 - Footer credit reads "BARAS contributors".
+- Any feature row (and the hero) can show either a screenshot or a short looping screen-capture clip. The user will capture both.
+- Real player names in captures are fine; no blurring or anonymising needed.
 - The user will take new screenshots. The build ships with labelled placeholders at fixed aspect ratios, so the real images drop in later.
 
 ## Layout
@@ -144,10 +146,12 @@ src/
   styles/global.css
   assets/screenshots/         real images go here (hero.png, overlays.png, ...)
 public/
+  clips/                      looping feature clips (overlays.mp4, ...)
   fonts/StarJedi.ttf
 ```
 
 - **Screenshots (builder's call):** images live in `src/assets/screenshots/`, not `public/`, so Astro can resize and convert them. Collection frontmatter references them with the schema's `image()` helper (e.g. `image: ../../assets/screenshots/overlays.png`); the hero image path lives in `index.astro`. The Screenshot component takes `src`, `alt` and `ratio`. If no image is set, it renders a labelled placeholder box at the same ratio (e.g. "Screenshot: overlays in combat, 16:10"), so the layout doesn't shift when real images arrive. Real images are rendered with Astro's `<Image>`, lazy-loaded except the hero.
+- **Clips:** a feature's frontmatter may set `video:` (path under `public/clips/`, e.g. `/clips/overlays.mp4`) instead of, or as well as, `image:`. When `video` is set, the Screenshot component (call it `Media`) renders a `<video muted loop playsinline preload="none">` at the same fixed ratio, using the `image` (if set) as the poster. It starts playing only when scrolled into view and pauses when off-screen (IntersectionObserver). With `prefers-reduced-motion`, it doesn't autoplay; it shows the poster with a play button instead. Videos live in `public/` because Astro doesn't process video. Aim for H.264 MP4, ≤ ~1280px wide, a few seconds long, under ~4 MB each; add a one-line `ffmpeg` command to the README for converting a raw capture to that format.
 - **Guides:** the guide template matches the site's header and footer and puts the Markdown in a readable column. To add a guide, add a file to `content/guides/`. It shows up in `/guides` and the footer link appears automatically.
 
 ## Carried over from the old site
@@ -191,3 +195,4 @@ Old URLs have been shared in Discord, so add Astro `redirects`:
 - The old URLs above redirect.
 - Dropping `src/assets/screenshots/overlays.png` in place and setting `image:` in `features/overlays.md` replaces the placeholder without other changes.
 - Unknown URLs show the custom 404 page.
+- Setting `video: /clips/overlays.mp4` on a feature plays the clip in place of the placeholder, only while it's on screen.
