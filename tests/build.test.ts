@@ -25,9 +25,16 @@ describe('layout', () => {
 
   it.each(['', 'guides', 'guides/file-locations', '404.html'])('header links work from /%s', (path) => {
     const header = page(path).querySelector('header')!;
-    for (const href of ['/#features', '/#install', '/#faq', '/#top', DISCORD_URL, GITHUB_URL]) {
+    for (const href of ['/#features', '/#install', '/#faq', '/guides/', '/#top', DISCORD_URL, GITHUB_URL]) {
       expect(header.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }
+  });
+
+  it('header marks Guides as current on guide pages only', () => {
+    const current = (path: string) => page(path).querySelector('header a[href="/guides/"]')?.getAttribute('aria-current');
+    expect(current('guides')).toBe('page');
+    expect(current('guides/file-locations')).toBe('page');
+    expect(current('')).toBeUndefined();
   });
 
   it('footer credit', () => {
@@ -44,7 +51,10 @@ describe('layout', () => {
     expect(text).toContain(
       'Star Wars: The Old Republic and all related properties, including logos, character names, and game assets, are trademarks or registered trademarks of Lucasfilm Ltd. and/or Electronic Arts Inc.',
     );
-    expect(text).toContain('This project is provided free of charge for personal, non-commercial use only.');
+    expect(text).toContain(
+      'BARAS is free. Its source code is available under the MIT License, so you can use, modify and share it.',
+    );
+    expect(text).not.toMatch(/non-commercial/i);
     expect(text).not.toContain('Broadhaven');
   });
 
