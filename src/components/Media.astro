@@ -1,0 +1,170 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata;
+  video?: string;
+  alt: string;
+  ratio: '16/9' | '16/10';
+  placeholder: string;
+  /** Load immediately (use for the hero only) */
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, video, alt, ratio, placeholder, eager = false, class: className } = Astro.props;
+const poster = video && image ? (await getImage({ src: image, width: 1280 })).src : undefined;
+const label = ratio.replace('/', ':');
+---
+
+<div class:list={['media', className]} style={`aspect-ratio:${ratio}`}>
+  {
+    video ? (
+      <>
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        data-autoplay
+        poster={poster}
+        aria-label={alt}
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+      <button type="button" class="clip-toggle" aria-label="Pause clip" data-state="playing">
+        <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      </>
+    ) : image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 760px) 100vw, 560px"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    ) : (
+      <div class="media-placeholder" role="img" aria-label={alt}>
+        <span>Screenshot: {placeholder}</span>
+        <small>{label}</small>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+  // Clips the visitor paused stay paused when they scroll back into view.
+  const userPaused = new WeakSet<HTMLVideoElement>();
+
+  videos.forEach((v) => {
+    const toggle = v.parentElement?.querySelector<HTMLButtonElement>('.clip-toggle');
+    if (!toggle) return;
+    if (reduce) {
+      // Native controls replace the toggle; nothing plays on its own.
+      v.controls = true;
+      toggle.hidden = true;
+      return;
+    }
+    const sync = () => {
+      const playing = !v.paused;
+      toggle.dataset.state = playing ? 'playing' : 'paused';
+      toggle.setAttribute('aria-label', playing ? 'Pause clip' : 'Play clip');
+    };
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    toggle.addEventListener('click', () => {
+      if (v.paused) {
+        userPaused.delete(v);
+        v.play().catch(() => (v.controls = true));
+      } else {
+        userPaused.add(v);
+        v.pause();
+      }
+    });
+    sync();
+  });
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting && !userPaused.has(v)) v.play().catch(() => (v.controls = true));
+          else if (!e.isIntersecting) v.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    videos.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .media {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: #08090c;
+    box-shadow: 0 18px 44px #000a;
+  }
+  .media :global(img),
+  .media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .clip-toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #ffffff2a;
+    border-radius: 50%;
+    background: #0e0f13b3;
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s;
+    backdrop-filter: blur(6px);
+  }
+  .media:hover .clip-toggle,
+  .clip-toggle:focus-visible { opacity: 1; }
+  .clip-toggle[hidden] { display: none; }
+  .clip-toggle[data-state='playing'] .icon-play,
+  .clip-toggle[data-state='paused'] .icon-pause { display: none; }
+  .media-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.88rem;
+    background:
+      repeating-linear-gradient(135deg, #ffffff04 0 12px, transparent 12px 24px),
+      var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: inherit;
+  }
+  .media-placeholder small {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+</style>

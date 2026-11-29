@@ -1,0 +1,105 @@
+---
+import { getCollection, render } from 'astro:content';
+
+const GROUPS = ['Getting started', 'General', 'Switching to BARAS', 'Timers', 'Effects', 'Linux'] as const;
+const entries = await getCollection('faq');
+const groups = await Promise.all(
+  GROUPS.map(async (name) => ({
+    name,
+    items: await Promise.all(
+      entries
+        .filter((e) => e.data.group === name)
+        .sort((a, b) => a.data.order - b.data.order)
+        .map(async (e) => ({ id: e.data.id ?? e.id, question: e.data.question, Content: (await render(e)).Content })),
+    ),
+  })),
+);
+---
+
+<div class="faq">
+  {
+    groups
+      .filter((g) => g.items.length)
+      .map((g) => (
+        <div class="faq-group">
+          <h3 class="eyebrow">{g.name}</h3>
+          {g.items.map(({ id, question, Content }) => (
+            <details id={id}>
+              <summary>{question}</summary>
+              <div class="answer">
+                <Content />
+              </div>
+            </details>
+          ))}
+        </div>
+      ))
+  }
+</div>
+
+<script>
+  import { targetId } from './faq-hash';
+
+  function openTarget(hash: string) {
+    const id = targetId(hash);
+    const el = id && document.getElementById(id);
+    if (el instanceof HTMLDetailsElement) {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+
+  window.addEventListener('hashchange', () => openTarget(location.hash));
+  // A link to the hash we're already on doesn't fire hashchange, so a question the
+  // visitor closed would stay closed. Open it on click instead.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href*="#"]');
+    if (a instanceof HTMLAnchorElement && a.pathname === location.pathname && a.hash === location.hash) {
+      openTarget(a.hash);
+    }
+  });
+  openTarget(location.hash);
+</script>
+
+<style>
+  .faq-group + .faq-group { margin-top: 36px; }
+  .faq-group h3 { margin: 0 0 8px; }
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 32px 14px 0;
+    position: relative;
+    font-weight: 550;
+    color: var(--text);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--faint);
+    border-bottom: 2px solid var(--faint);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.2s;
+  }
+  details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  summary:hover { color: var(--accent-bright); }
+  .answer {
+    color: var(--muted);
+    padding: 0 0 16px;
+  }
+  .answer :global(p:first-child) { margin-top: 0; }
+  .answer :global(strong) { color: var(--text); }
+  .answer :global(ul) { padding-left: 1.2rem; }
+  .answer :global(img) {
+    height: auto;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+</style>

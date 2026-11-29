@@ -1,0 +1,27 @@
+---
+// Platform logos. Tux and Apple come from simple-icons (CC0); the Windows mark is four squares.
+import { siApple, siLinux } from 'simple-icons';
+
+interface Props {
+  platform: 'windows' | 'macos' | 'linux';
+  size?: number;
+  hidden?: boolean;
+}
+const { platform, size = 16, hidden = false } = Astro.props;
+
+const WINDOWS = 'M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z';
+const path = { windows: WINDOWS, macos: siApple.path, linux: siLinux.path }[platform];
+---
+
+<svg
+  {...(hidden ? { hidden: true } : {})}
+  class="platform-icon"
+  data-platform={platform}
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path d={path} />
+</svg>

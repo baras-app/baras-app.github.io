@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import FeatureMatrix from '../components/FeatureMatrix.astro';
+import Tabs from '../components/Tabs.astro';
+import TabPanel from '../components/TabPanel.astro';
+import Faq from '../components/Faq.astro';
+import { render } from 'astro:content';
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const features = (await getCollection('features')).sort(byOrder);
+const install = await Promise.all(
+  (await getCollection('install')).sort(byOrder).map(async (e) => ({ ...e.data, Content: (await render(e)).Content })),
+);
+---
+
+<Base>
+  <Hero />
+  <Stats />
+
+  <section id="features" class="section">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h2 class="section-title">Everything you could ask for in a parser.</h2>
+      <p class="section-lead">
+        Overlays you can make your own, the most complete timer and effects system for SWTOR, and every pull
+        you've ever logged, a few clicks away.
+      </p>
+      <FeatureMatrix />
+      <div class="rows">
+        {features.map((entry, i) => <FeatureRow entry={entry} flip={i % 2 === 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Install</p>
+      <h2 class="section-title">Up and running in a minute.</h2>
+      <Tabs syncKey="os" autoSelectPlatform>
+        {
+          install.map(({ label, platform, Content }) => (
+            <TabPanel label={label} platform={platform}>
+              <Content />
+            </TabPanel>
+          ))
+        }
+      </Tabs>
+      <p class="first-launch">
+        <strong>First launch:</strong> point BARAS at your SWTOR combat log folder. Make sure
+        <strong>Enable combat logging to file</strong> is ticked in the game's Preferences → Combat Logging.
+      </p>
+    </div>
+  </section>
+  <section id="faq" class="section">
+    <div class="container narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title">Questions, answered.</h2>
+      <Faq />
+      <p class="more-help">
+        Still stuck? Ask on <a href="https://discord.gg/zmtkYkhSM4">Discord</a>. It's the fastest way to get help.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  #install :global(.tab-panel) { color: var(--muted); }
+  #install :global(.tab-panel strong), #install :global(.tab-panel a) { color: var(--text); }
+  #install :global(.tab-panel a) { color: var(--accent-bright); }
+  #install :global(ol) { padding-left: 1.3rem; }
+  #install :global(li) { margin: 0.3rem 0; }
+  #install :global(.tab-panel img) {
+    height: auto;
+    margin: 10px auto 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .first-launch {
+    margin: 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    color: var(--muted);
+  }
+  .first-launch strong { color: var(--text); }
+  .more-help { margin: 32px 0 0; color: var(--faint); }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+    margin: 48px 0 72px;
+  }
+  @media (max-width: 760px) {
+    .rows { gap: 56px; margin: 32px 0 48px; }
+  }
+</style>

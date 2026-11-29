@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Source for the link preview image (src/assets/og-card.png, 1200x630).
+  Regenerate after editing: npm run og-card
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: StarJedi; src: url("../public/fonts/StarJedi.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(60% 85% at 80% 50%, #4a9eff33 0%, transparent 70%),
+      radial-gradient(40% 55% at 0% 0%, #c9a2271a 0%, transparent 70%),
+      #0e0f13;
+    color: #f2f3f5;
+    font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+    padding: 70px 76px;
+  }
+  .wordmark {
+    font-family: StarJedi, sans-serif;
+    font-size: 54px;
+    color: #4a9eff;
+    text-shadow: 0 0 22px #4a9eff99, 0 0 44px #4a9eff44;
+    letter-spacing: 0.02em;
+  }
+  .eyebrow {
+    margin-top: 16px;
+    color: #6ab0ff;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 26px;
+    font-size: 70px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    max-width: 640px;
+  }
+  .stats {
+    position: absolute;
+    left: 76px;
+    bottom: 62px;
+    display: flex;
+    gap: 40px;
+  }
+  .stat b { display: block; font-size: 34px; font-weight: 750; letter-spacing: -0.02em; }
+  .stat span { color: #a4a7b0; font-size: 18px; }
+  .mascot {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    height: 500px;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 18px 50px #4a9eff55);
+  }
+</style>
+</head>
+<body>
+  <div class="wordmark">BARAS</div>
+  <p class="eyebrow">SWTOR combat log parser</p>
+  <h1>The endgame of SWTOR parsers.</h1>
+  <div class="stats">
+    <div class="stat"><b>1,000+</b><span>boss timers</span></div>
+    <div class="stat"><b>30+</b><span>overlays</span></div>
+    <div class="stat"><b>Replay</b><span>every pull</span></div>
+  </div>
+  <img class="mascot" src="../src/assets/app-icon.png" alt="" />
+</body>
+</html>
