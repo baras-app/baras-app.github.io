@@ -1,0 +1,127 @@
+---
+title: Timer Preferences
+order: 3
+description: How BARAS keeps your timer colours, sounds and text while built-in timers keep getting fixed, how your old edits were moved over, and how the change was tested.
+---
+
+import { Image } from 'astro:assets';
+import timerPreferencesOverview from '../../assets/screenshots/timer-preferences-overview.png';
+import timerPreferenceFields from '../../assets/screenshots/timer-preference-fields.png';
+import timerPinnedEdits from '../../assets/screenshots/timer-pinned-edits.png';
+import timerBarLeadIn from '../../assets/screenshots/timer-bar-lead-in.png';
+import Callout from '../../components/Callout.astro';
+
+Built-in boss timers may get updated by the developer: a cooldown measured more precisely, a phase that starts on a better signal, a bar that no longer drifts. Until now, changing anything about a built-in timer, even just its colour, cut it off from those fixes. Timer preferences remove that trade-off. Your colours, sounds and text are kept as **preferences** layered on top of the built-in timer, and the timer itself keeps updating underneath.
+
+## Configuration Management Issues
+
+Previously, saving any change to a built-in timer wrote a full copy of that timer into your custom file (`<area>_custom.toml`). From then on BARAS used your copy instead of the built-in one. That copy held everything static until you decided to reset it to built in. That means if you just wanted to change a color, that timer was frozen in the same way as if you had adjusted the actual trigger logic.
+
+Over many releases those frozen copies piled up, and most users don't want to constantly redo their timers every time someone discovers a better trigger.
+
+## A New Approach
+
+### Preferences and structure
+
+Every timer field is now either considered either to be a user preference or structural logic.
+
+| Kind | Fields | Where your change goes |
+| --- | --- | --- |
+| **Preference** | Color, icon, sound, voice countdown, audio offset, alert text and countdown, alert timing, display text, which overlays it shows on, when the bar appears (lead-in), note, on/off, audio on/off, roles | `timer_preferences.toml`, applied on top of the built-in timer |
+| **Structure** | Trigger, duration, phases and conditions, cancel rules, chaining, repeats, dynamic timer settings, anything else that decides *when* the timer runs | Your custom file, as before |
+
+A preference only changes how a timer looks or sounds, never when it fires, so it can't break another timer, a phase or a counter. That is what makes it safe to apply on top of whatever the latest built-in timer is.
+
+### In Timer Editor
+
+- Each preference field is marked with a small person icon. When you set a preference the field will appear gold, and a small reset button appears beside it in case you wish to revert it.
+- Changing a structural field saves a custom copy of the entire timer that will be loaded over the default timer. Your custom edits are **pinned**  until you decide to **Reset to the default timer values** in the "…" menu drops your copy so the timer follows updates again. Your preferences stay when you reset.
+
+<figure style="max-width: 720px; margin: 1.5rem auto;">
+  <a href={timerPreferenceFields.src} target="_blank" rel="noopener" style="display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius);">
+    <Image src={timerPreferenceFields} alt="Annotated BARAS timer editor for Missile Salvo; the pink outline points to the Note field's preference icon, and gold person icons mark preferences changed by the user" widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 720px" loading="lazy" style="width: 100%; height: auto;" />
+  </a>
+  <figcaption style="margin-top: 10px; color: var(--muted); font-size: 0.88rem;">Person icons mark preference fields; gold indicates a value you changed, and the reset icon restores its default.</figcaption>
+</figure>
+
+<figure style="max-width: 720px; margin: 1.5rem auto;">
+  <a href={timerPinnedEdits.src} target="_blank" rel="noopener" style="display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius);">
+    <Image src={timerPinnedEdits} alt="Timer editor marked Pinned to your edits, with the menu's Reset to the default timer values option highlighted" widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 720px" loading="lazy" style="width: 100%; height: auto;" />
+  </a>
+  <figcaption style="margin-top: 10px; color: var(--muted); font-size: 0.88rem;">A structural edit pins the timer to your version. Resetting it restores the latest built-in timer while keeping your preferences.</figcaption>
+</figure>
+
+The origin filter above the timer list sorts every timer into one of four groups:
+
+| Origin | Meaning |
+| --- | --- |
+| **Custom** | A timer you created |
+| **Modified** | A built-in timer pinned to your structural edits |
+| **Preferences** | A built-in timer with your preferences on top, still updating |
+| **Unmodified** | A built-in timer exactly as shipped |
+
+<figure style="margin: 1.5rem 0;">
+  <a href={timerPreferencesOverview.src} target="_blank" rel="noopener" style="display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius);">
+    <Image src={timerPreferencesOverview} alt="Timer list with the Preferences filter highlighted and an arrow pointing to the yellow modified-preference indicator beside a timer" widths={[480, 720, 874]} sizes="(max-width: 760px) 100vw, 540px" loading="lazy" style="width: 100%; height: auto;" />
+  </a>
+  <figcaption style="margin-top: 10px; color: var(--muted); font-size: 0.88rem;">The Preferences filter shows built-in timers with saved preferences; the yellow dot marks a changed preference.</figcaption>
+</figure>
+
+### Knowing what was shipped
+
+To tell your choices apart from old defaults, BARAS now ships with a record of **every version of every built-in timer** from every past release. It's built from the release history when each new version is cut: 2,361 timers across 76 releases at the time of writing.
+
+For each timer version the record stores a fingerprint of its structure (everything except preference fields) and of each preference value. That lets BARAS answer two questions about any custom copy:
+
+1. **Is this copy's structure just an older built-in version?** If it matches any shipped version, the player never changed how it works. The copy only exists because they changed something cosmetic.
+2. **Is this colour (or sound, or text) one we shipped at some point?** If so, it's an old default that came along with the copy, not something the player picked.
+
+The record is only read during the one-time move and when importing. It isn't used while you play.
+
+## Moving existing edits over
+
+The first time an updated BARAS starts, it goes through every custom file once. For each copy of a built-in timer:
+
+- **Preferences are taken out.** A value becomes your preference only if it differs from the current built-in timer *and* was never a shipped default.
+- **Copies that held nothing else are removed.** If the copy's structure matches some shipped version, the timer follows the built-in again.
+- **Copies with real structural edits stay** as you wrote them, and appear under **Modified**.
+- **Copies with custom roles stay too.** Roles are kept rather than risk dropping them.
+- **Edits to the previous version of reworked bosses** (kept for players who turned dynamic timers off) are only read, never changed.
+
+When something moved, a one-time notice tells you how many timers gained preferences, how many copies now follow the built-in timers again, and how many stay pinned. A button jumps straight to the pinned ones.
+
+### No Files Will Be Deleted
+
+The move was written to fail toward keeping your files as they are:
+
+- Every file it changes is backed up first, beside the original, as `<name>.pre-timer-prefs.bak`.
+- Custom files are rewritten setting by setting, not through BARAS's own timer format, so settings this version doesn't understand survive. (Comments in those files are not kept; the backups have them.)
+- Preferences you had already set win over anything found in a copy.
+- A small marker file is written only after everything else has been saved. If BARAS closes halfway, the next start simply runs the move again, and it's safe to repeat.
+- If the shipped-version record can't be read, or a file can't be parsed, that part is skipped and left untouched. 
+
+## Export and import
+
+- **Exporting** an area includes your structural copies plus every built-in timer you've set preferences on, with those preferences written in. Preferences that match the built-in value are left out, so sharing doesn't pin timers for someone on an older BARAS.
+- **Importing** into a built-in area splits the file the same way the move does: cosmetic values become your preferences, and only real structural edits are saved as copies. Your files are backed up before each import.
+
+## Also in this release
+
+- **Bar lead-in** (Timers overlay settings): choose when bars appear on each timers overlay. *As designed* uses each timer's own setting, *Show all* shows every bar from its start, and *Within…* never shows a bar earlier than a set number of seconds before zero. A lead-in you set on a timer yourself always wins.
+
+<figure style="max-width: 720px; margin: 1.5rem auto;">
+  <a href={timerBarLeadIn.src} target="_blank" rel="noopener" style="display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius);">
+    <Image src={timerBarLeadIn} alt="Annotated Timers A overlay settings showing the Bar Lead-in control set to As designed in the Content section" widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 720px" loading="lazy" style="width: 100%; height: auto;" />
+  </a>
+  <figcaption style="margin-top: 10px; color: var(--muted); font-size: 0.88rem;">Set how far ahead bars appear in this overlay. “As designed” follows each timer’s own lead-in setting.</figcaption>
+</figure>
+
+Users may be opinionated about the lead-in feature. The philosophy for the defaults it to limit the amount of noise, however steps have been taken to make it easier for the user to change this.
+
+- **Tie blocks**: when a boss has several abilities of equal priority ready for the same turn, it picks one at random. The timers overlay now groups those bars in one outlined block with a single countdown, so you know *when* even if you can't know *which*.
+
+<Callout kind="tip" title="Want a timer back exactly as shipped?">
+
+Open it in the Encounter Builder. Use the reset button next to each gold person icon to drop a single preference, or **Reset to the default timer values** in the "…" menu to drop a pinned copy. Your `.pre-timer-prefs.bak` backups hold your files from before the move.
+
+</Callout>

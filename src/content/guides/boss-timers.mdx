@@ -1,0 +1,171 @@
+---
+title: Timer Plan Zero
+order: 2
+description: The methodology behind BARAS's boss timer overhaul.
+---
+
+import { Image } from 'astro:assets';
+import dynamicTimerBetaSetting from '../../assets/screenshots/dynamic-timer-beta-setting.png';
+import Callout from '../../components/Callout.astro';
+
+Many of SWTOR's fights are notoriously difficult to predict and they still are. However, BARAS is now able to do that difficult work.
+
+BARAS' operation timers are getting a complete overhaul to become as accurate as possible. We are implementing Timer Plan Zero and declaring an all out offensive against inaccurate timers. Soon every boss mechanic will bend the knee to the new Voice of the Parsers, Lord BARAS.
+
+## Our Philosophy
+
+BARAS is here to make your experience more enjoyable. It's not here to play the game for you nor is it designed to be Palantir-adjacent software that calls out every single mistake a player makes.
+
+- **Timers are not editorialized.** The alerts and messages should tell you what is happening, not give you an opinion of what you should do. In some cases, old language does issue imperatives. Any instances of this will be removed in a future audit. 
+- **Timers/Alerts do not "callout" individual players.** Outside of some simple raid challenges that help quickly identify common mistakes (ex: EC tanks shield challenge), it is left to the raid group to determine the reason why a mechanic was failed.
+- **Timers/Alerts do not attempt to model game mechanics that are intentionally obfuscated by the developer.** Some mechanics such as recursives and aberrations are intentionally chaotic. It's unknown if they can actually be modeled, but BARAS won't ever attempt to do so even if they can.
+
+The point of this system is to help make the raiding experience more enjoyable and accessible. Audio and visual alerts can help people with disabilities. Precise timers help those who love to min-max and see how far they can push their performance in a fight. Accurate timers help newer players learn mechanics without excessive confusion or frustration. **But the bottom line is, players still need to know the fights and play the game.**
+
+## Why Existing Timers Fell Short
+
+The timers BARAS started with came from the community, many common mechanics were already mapped in Starparse, and a large amount of work was done by Keetsune who contributed to both BARAS and ORBS and helped design the timer system you see today. Several others also contributed, and they are credited in the BARAS contributors section. This framework is founded on their efforts and without these contributions the app would have never reached the point it is at today. 
+
+However we have run up against the limitations of what a manual effort can achieve:
+
+- **They are naive clocks.** Typical timer logic is something like "Start every 30 seconds from the last cast". Fights don't work that way. Enemies have priority systems, phase and HP gates, and Hero Engine hydra scripts that govern encounter logic. 
+- **Many guess at the trigger.** Existing timers are triggered to start on whatever correlations the user could see in the logs, rather than the event that really starts the mechanic.
+- **They were not measured.** There was no way to say how often a bar was right, how late it ran, or whether a change made it better or worse. Something might pass the eye test in one pull, then break completely in another.
+- **They are not robust.** Many critical abilities are anchored to NPC ability activations or self-applied buffs or debuffs that only appear for players that actively engage that enemy. This means multi-boss encounters often had spotty display coverage and healb*ts could fail to see timers all together. 
+
+The result was, many of the timers were things veteran players learned to ignore because they were inaccurate, and did little more than contribute to visual noise and confuse players who were new to the content.
+
+## A New Approach
+
+However, it's now time for a new paradigm.
+
+- **Direct Understanding of the game data** - A full audit was done to identify all the logic governing a boss encounter. This means listing the concrete trigger the game uses to start a mechanic instead of guessing from the combat logs or going off of information in years-old fan site guides.
+- **Identification of Logged Mechanics** - Not all mechanics are logged. Game data was cross referenced against combat log data to determine what can actually be modeled. 
+- **Advanced Simulation of Encounter Mechanics** - The data isn't just used to inform. The application's timer management system has been extended to simulate the encounter mechanics when appropriate.
+- **Empirical Validation and Scoring** - Timers are now tested against a corpus of log data to determine their reliability across multiple pulls. All timers are evaluated against a loss function that scores each one for accuracy and calmness, this is similar to how weather forecasts are tuned.
+- **Manual Review for User Experience** - Selected pulls were manually reviewed via the BARAS replay tool to ensure that the timer set displayed was visually consistent. Dynamic timers "shifting" their remaining duration with only a few seconds left, large amounts of noisy timers cluttering the screen, or timer bars jumping up or down in the visual order were considered unacceptable and should be mostly eliminated in this implementation.
+
+## Precise anchors and backup triggers
+
+### Anchors
+
+Where possible, timer is never started from an inferred mechanic, something that only *probably* happens around then. Most mechanics are directly mapped to the exact event that triggers them in the hydra scripts.
+
+**Example:** the Draxus wave timers were previously linked to a member of each wave appearing. However, a wave timer is actually started when the last add from the previous wave dies. This has been corrected so the wave timers are now anchored to the game's logic, instead of what "appeared" to be mostly right.
+
+### Who logs what
+
+For every major mechanic the first priority is to determine **which signals every raid member logs**: the pull, effects and damage on players (raid-wide ones best), a boss's HP when everyone hits it, adds appearing, and one timer expiring into the next.
+
+### Backup triggers
+
+Where an exact cast is only logged by some players, the timer gets a backup:
+
+- **Either trigger.** The bar starts on the cast *or* on a signal everyone logs, whichever comes first.
+- **Exact or fallback.** A counter notes whether this player's log sees that NPC at all. If it does, the alert fires on the exact cast. If not, a fallback alert fires on a signal everyone has.
+- **Phases must never fail.** Phases are used for review and leader board challenges. A phase is only anchored to signals that appear in every tested combat log.
+
+**Example:** The Floor 3 Revan Push/Pull timers could fail to trigger if the player had received the fight's free revive and failed to engage Revan before his Resonance Shield was broken. A reliable backup trigger was discovered that can be used to trigger the push/pull chain in all cases.
+
+## Reactive boss models
+
+For many bosses a better trigger isn't enough, because *when* the next ability comes depends on what the boss just did. For those, BARAS now runs a **simulation of the boss's priority queue** alongside the fight, and the bar follows its prediction. These are the **dynamic boss timers**.
+
+### What the model does
+
+The model plays the same rules the game uses to pick abilities:
+
+- **Priority.** When the boss is free, the highest-priority ability that is ready goes.
+- **Holds.** After a cast the boss is busy for its global cooldown, or its cast plus channel if that's longer.
+- **Cooldowns.** A cooldown starts at the end of the cast, and some abilities share a cooldown or belong to a group that locks them all.
+- **Modes.** Buffs on the boss, such as a stance, a channel or a shield, can allow or block abilities.
+- **Stages.** HP thresholds and encounter scripts change which abilities are in play.
+- **Scripted abilities.** Some abilities are enabled only by another ability or a script. They stay locked until they're seen.
+
+The model updates its prediction every time the boss acts, and every bar waiting on that boss's abilities moves to match. Where the order of turns is certain, the model **plays the boss's turns forward** one by one until the predicted ability comes up.
+
+**If two or more abilities of equal priority are available to cast in the same window the next ability is chosen randomly**. A simulation can't know which one will be picked, but the model knows *when* the boss will pick. The timers overlay shows those bars together in one outlined block with a single countdown.
+
+### What the model never does
+
+- **It never starts a bar by itself.** Every bar still needs a trigger, and the model only moves its end.
+- **It never feeds phases or counters.** The dynamic model does not influence the applications' tracking of the encounter state.
+- **It does not predict your raid group's behavior.** Target swapping, stealth-canceling boss casts, how quickly your group DPS pushes health gates, the raid's ability to pass/fail mechanics, and other player behavior which changes the fight pacing are out of scope. However, in most cases the model will recover from unpredictable events on the next boss rotation.
+
+## Empirical Validation
+
+### Manual Review
+
+Every timer is scored by replaying real pulls through BARAS. The replay tool shows every single timer that fires during the pull as it would have live. In this process the developer manually reviewed at least 3 pulls for each boss the new timers are implemented for to identify any issues that were not caught by the automated testing harness.
+
+### Assessing timers with a Loss Function
+
+Each timer is evaluated based on it's outcome and assigned a weight. 
+
+| Outcome | What the player saw | Weight |
+| --- | --- | --- |
+| **Exact** | The bar ended within 0.5 seconds of the cast | 0 |
+| **Near** | The bar ran out up to 2 seconds early | 0.25 |
+| **Short** | The bar ran out 2 to 3 seconds early | 0.5 |
+| **Short, big** | The bar ran out more than 3 seconds early | 1 |
+| **None** | No bar was showing when the cast came | 1 |
+| **Long** | The bar still showed time when the cast came | 2 |
+| **Long, big** | The bar still showed more than 3 seconds | 4 |
+| **Phantom** | A visible bar vanished with 3 seconds or less left | 4 |
+
+The **loss** is the average weight times 100. Zero is perfect.
+
+The weights are biased to what hurts a raid. A bar that runs out a little early is a safe miss: you're ready and waiting. A bar still counting when the mechanic hits is the dangerous miss: you trusted it and BARAS betrayed you. (Honestly, you should have seen the betrayal coming.)
+
+### Accuracy and Calmness
+
+Aside from the loss, every bar is judged on what the player actually sees:
+
+- **Accuracy.** The share of casts the bar on screen got right: inside its shaded window, or within one global cooldown when it has no window. Early, late and no-bar casts are counted separately. Each on-time bar is also checked for whether it was already right 5 seconds before the cast, because a bar that only corrects itself at the last hurts more than it helps.
+- **Calmness.** Whether the bar stayed put. Each bar is rated by its worst moment:
+  - **steady**: no noticeable change
+  - **shifted**: changes, but with time to adjust
+  - **late jump**: a noticeable change in the last 5 seconds
+  - **withdrawn**: removed while its shaded window was on screen
+  - **unanswered**: ran out and no cast came
+  - **vanished**: removed with 3 seconds or less left
+
+
+**Misses that recur across pulls get fixed first.** A miss in a single pull is usually the raid's doing (a slow kill, an odd position, a death), so no timer is perfect. Most timers fire exactly on time with accuracy scores >90%, with large misses being uncommon and usually attributed to raid behavior. 
+
+### Screen load
+
+The suite also measures what the screen looks like: how many bars are up at once, same-coloured bars shown together, and the same text twice. The aim is about four bars at a time. Major mechanics appear from about 20 seconds out and routine rotation bars from 10 to 15, so the overlay stays readable.
+
+## Never worse than before
+
+Reworking a timer is pointless if it's not better than the existing one.
+
+- **The previous timers stay available.** Every boss moved to dynamic timers keeps its last shipped timers as a **legacy** copy. Turning off **Dynamic boss timers** puts them back, and any edits players made to the old timers move with them.
+- **Regression check.** Before each release, the new timers are compared with the legacy copies over every pull in the developer's log corpus. The check flags mechanics that lost their timer, timers that never ran, timers that scored worse, and screens that got more crowded or confusing.
+
+<figure style="max-width: 720px; margin: 1.5rem auto;">
+  <a href={dynamicTimerBetaSetting.src} target="_blank" rel="noopener" style="display: block; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius);">
+    <Image src={dynamicTimerBetaSetting} alt="Settings screen with the Boss Timers section highlighted and Enable Dynamic boss timer beta checked" widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 720px" loading="lazy" style="width: 100%; height: auto;" />
+  </a>
+  <figcaption style="margin-top: 10px; color: var(--muted); font-size: 0.88rem;">To opt out of dynamic timers and use the preserved legacy timers, uncheck Enable Dynamic boss timer beta in Settings → Boss Timers.</figcaption>
+</figure>
+
+No future timers will ever be shipped without being validated via this process and no changes will ever be made to the system that cause regressions in existing timers.
+
+## Limitations
+
+The developer doesn't have infinite data for every encounter. Many 16 man encounters and some of the more uncommon raids, such as Veteran Mode Dread Palace and Ravagers, have limited pull data. However, this framework means that any misses can be quickly remedied as soon as enough data is supplied.
+
+<Callout kind="tip" title="Found a timer that's off?">
+
+Note the boss, difficulty and roughly when in the fight it happened, and [report it](/#report-bug). A combat log of the pull helps most: every fix goes through the same replay scoring described above.
+
+</Callout>
+
+## Cosmetic Timer Preferences Are Now Separate From Timer Logic
+
+Built in timers may change, and end-users lack the ability to work directly with the dynamic timer system and add boss models. But in older versions of BARAS, changing anything about a built-in timer, even its color, froze your copy and cut it off from every later fix. Without a change there, the players who had customized their timers most would miss the overhaul entirely.
+
+**Timer preferences** fix that. Your colours, sounds and text are stored separately and applied on top of the latest built-in timer. Your existing edits were moved over automatically the first time you started the new version. [Timer Preferences](/guides/timer-preferences/) explains how that works and how it was tested.
+
