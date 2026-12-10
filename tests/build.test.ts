@@ -27,7 +27,7 @@ describe('layout', () => {
 
   it.each(['', 'guides', 'guides/file-locations', '404.html'])('header links work from /%s', (path) => {
     const header = page(path).querySelector('header')!;
-    for (const href of ['/#features', '/#install', '/#faq', '/guides/', '/#top', DISCORD_URL, GITHUB_URL]) {
+    for (const href of ['/#features', '/#install', '/#faq', '/guides/', '/changelog/', '/#top', DISCORD_URL, GITHUB_URL]) {
       expect(header.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }
   });
@@ -448,15 +448,37 @@ describe('redirects', () => {
 });
 
 describe('changelog', () => {
-  it('lists versions newest first with anchors', () => {
-    const ids = page('changelog').querySelectorAll('article[id^="v"]').map((a) => a.id);
-    expect(ids.indexOf('v2026.12.8')).toBeGreaterThanOrEqual(0);
+  it('index lists versions newest first, grouped by month', () => {
+    const doc = page('changelog');
+    const ids = doc.querySelectorAll('li[id^="v"]').map((li) => li.id);
+    expect(ids.indexOf('v2026.12.8')).toBe(0);
     expect(ids.indexOf('v2026.12.8')).toBeLessThan(ids.indexOf('v2026.9.29'));
     expect(ids.indexOf('v2026.9.29')).toBeLessThan(ids.indexOf('v2026.9.3'));
     expect(ids.indexOf('v2026.3.7001')).toBeLessThan(ids.indexOf('v2026.3.7'));
+    expect(doc.querySelectorAll('.month h2').map((h) => h.text)[0]).toBe('December 2026');
   });
 
-  it('footer links to the changelog', () => {
+  it('index previews each release and links to its page', () => {
+    const li = page('changelog').querySelector('li#v2026\\.12\\.8')!;
+    expect(li.querySelector('a')?.getAttribute('href')).toBe('/changelog/v2026.12.8/');
+    expect(li.querySelector('time')?.getAttribute('datetime')).toBe('2026-12-08');
+    expect(li.querySelector('.desc')?.text).toContain('Major Timer Overhaul');
+  });
+
+  it('each release has its own page with dates and newer/older links', () => {
+    const doc = page('changelog/v2026.12.4');
+    expect(doc.querySelector('.prose h1')?.text).toBe('v2026.12.4');
+    expect(doc.querySelector('.date time')?.text).toBe('December 4, 2026');
+    expect(doc.querySelector('.pager .newer')?.getAttribute('href')).toBe('/changelog/v2026.12.8/');
+    expect(doc.querySelector('.pager .older')?.getAttribute('href')).toBe('/changelog/v2026.12.3/');
+    expect(page('changelog/v2026.2.1501').querySelector('.date time')?.text).toBe('February 15, 2026');
+  });
+
+  it('header and footer link to the changelog, header marks it current', () => {
     expect(page('').querySelector('footer a[href="/changelog/"]')).toBeTruthy();
+    const current = (path: string) => page(path).querySelector('header a[href="/changelog/"]')?.getAttribute('aria-current');
+    expect(current('changelog')).toBe('page');
+    expect(current('changelog/v2026.12.8')).toBe('page');
+    expect(current('')).toBeUndefined();
   });
 });

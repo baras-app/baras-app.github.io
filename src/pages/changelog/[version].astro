@@ -1,0 +1,71 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { newestFirst, releaseDate, isoDate, summary } from '../../components/changelog';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('changelog')).sort((a, b) => newestFirst(a.id, b.id));
+  return entries.map((entry, i) => ({
+    params: { version: entry.id },
+    props: { entry, newer: entries[i - 1]?.id, older: entries[i + 1]?.id },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'changelog'>;
+  newer?: string;
+  older?: string;
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content } = await render(entry);
+const preview = summary(entry.body ?? '');
+const description = `BARAS ${entry.id} release notes${preview.length ? `: ${preview.join(', ')}` : ''}.`;
+---
+
+<Base title={`${entry.id} · Changelog`} description={description}>
+  <article class="container release">
+    <a class="back" href="/changelog/">← All releases</a>
+    <p class="date"><time datetime={isoDate(entry.id)}>{releaseDate(entry.id)}</time></p>
+    <div class="prose">
+      <Content />
+    </div>
+    <nav class="pager" aria-label="Other releases">
+      {newer ? <a class="newer" href={`/changelog/${newer}/`}>← Newer: {newer}</a> : <span />}
+      {older && <a class="older" href={`/changelog/${older}/`}>Older: {older} →</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .release { max-width: 760px; padding-top: 48px; padding-bottom: 80px; }
+  .back { font-size: 0.9rem; color: var(--faint); }
+  .back:hover, .pager a:hover { color: var(--text); text-decoration: none; }
+  .date { color: var(--faint); font-size: 0.9rem; margin: 1.2rem 0 0; }
+  .prose { color: #d4d6db; }
+  .prose :global(h1) {
+    color: var(--text);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin: 0.2rem 0 1.4rem;
+  }
+  .prose :global(h2) {
+    font-size: 1.3rem;
+    margin: 2.2rem 0 0.7rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .prose :global(h3) { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .pager a { color: var(--muted); }
+</style>

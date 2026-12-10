@@ -1,21 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { newestFirst, releaseDate, isoDate, monthLabel, summary } from '../../components/changelog';
 
-/** v2026.2.1501 = Feb 15, build 1: same-day rebuilds append a build number to the day */
-function versionKey(id: string): number[] {
-  const [y, m, d] = id.slice(1).split('.');
-  const split = d.length > 2 ? (Number(d.slice(0, 2)) <= 31 ? 2 : 1) : d.length;
-  return [Number(y), Number(m), Number(d.slice(0, split)), d.length > split ? Number(d.slice(split)) : -1];
+const entries = (await getCollection('changelog')).sort((a, b) => newestFirst(a.id, b.id));
+
+const months: { label: string; releases: typeof entries }[] = [];
+for (const e of entries) {
+  const label = monthLabel(e.id);
+  if (months.at(-1)?.label !== label) months.push({ label, releases: [] });
+  months.at(-1)!.releases.push(e);
 }
-
-function newestFirst(a: number[], b: number[]): number {
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return b[i] - a[i];
-  return 0;
-}
-
-const entries = (await getCollection('changelog')).sort((a, b) => newestFirst(versionKey(a.id), versionKey(b.id)));
-const releases = await Promise.all(entries.map(async (e) => ({ id: e.id, Content: (await render(e)).Content })));
 ---
 
 <Base title="Changelog" description="Release notes for every BARAS version.">
@@ -24,10 +19,26 @@ const releases = await Promise.all(entries.map(async (e) => ({ id: e.id, Content
     <h1>Release notes</h1>
     <p class="lede">What changed in each version of BARAS, newest first.</p>
     {
-      releases.map(({ id, Content }) => (
-        <article id={id} class="prose">
-          <Content />
-        </article>
+      months.map(({ label, releases }) => (
+        <section class="month">
+          <h2>{label}</h2>
+          <ul>
+            {releases.map((e) => {
+              const preview = summary(e.body ?? '');
+              return (
+                <li id={e.id}>
+                  <a href={`/changelog/${e.id}/`}>
+                    <span class="head">
+                      <span class="version">{e.id}</span>
+                      <time datetime={isoDate(e.id)}>{releaseDate(e.id)}</time>
+                    </span>
+                    {preview.length > 0 && <span class="desc">{preview.join(' · ')}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       ))
     }
   </section>
@@ -36,12 +47,29 @@ const releases = await Promise.all(entries.map(async (e) => ({ id: e.id, Content
 <style>
   .changelog { max-width: 760px; padding-top: 56px; padding-bottom: 96px; }
   h1 { font-size: 2.4rem; letter-spacing: -0.02em; margin: 0.4rem 0 0.4rem; }
-  .lede { color: var(--muted); margin: 0 0 2rem; }
-  article { padding: 28px 0; border-top: 1px solid var(--border); scroll-margin-top: var(--header-h); }
-  .prose { color: #d4d6db; }
-  .prose :global(h1) { font-size: 1.6rem; letter-spacing: -0.01em; margin: 0 0 0.8rem; }
-  .prose :global(h2) { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
-  .prose :global(h3) { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
-  .prose :global(strong) { color: var(--text); }
-  .prose :global(img) { max-width: 100%; height: auto; }
+  .lede { color: var(--muted); margin: 0 0 1rem; }
+  h2 {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 2.2rem 0 0.8rem;
+  }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  li { scroll-margin-top: calc(var(--header-h) + 16px); }
+  li a {
+    display: block;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  li a:hover { border-color: #4a9eff55; background: var(--surface-strong); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .version { color: var(--text); font-weight: 600; font-size: 1.02rem; }
+  time { color: var(--faint); font-size: 0.85rem; white-space: nowrap; }
+  .desc { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 </style>
