@@ -40,3 +40,6 @@ export const guideSchema = z.object({
   description: z.string(),
   order: z.number().optional(),
 });
+
+/** Release notes copied verbatim from the app repo (`just site-changelogs`); no frontmatter */
+export const changelogSchema = z.object({});

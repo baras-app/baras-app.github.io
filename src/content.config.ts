@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { featureSchema, installSchema, faqSchema, guideSchema } from './content/schemas';
+import { featureSchema, installSchema, faqSchema, guideSchema, changelogSchema } from './content/schemas';
 
 const features = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/features' }),
@@ -22,4 +22,9 @@ const guides = defineCollection({
   schema: guideSchema,
 });
 
-export const collections = { features, install, faq, guides };
+const changelog = defineCollection({
+  loader: glob({ pattern: 'v*.md', base: './src/content/changelog', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  schema: changelogSchema,
+});
+
+export const collections = { features, install, faq, guides, changelog };

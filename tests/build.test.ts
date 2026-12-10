@@ -446,3 +446,17 @@ describe('redirects', () => {
     expect(raw(from)).toContain(`url=${to}"`);
   });
 });
+
+describe('changelog', () => {
+  it('lists versions newest first with anchors', () => {
+    const ids = page('changelog').querySelectorAll('article[id^="v"]').map((a) => a.id);
+    expect(ids.indexOf('v2026.12.8')).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf('v2026.12.8')).toBeLessThan(ids.indexOf('v2026.9.29'));
+    expect(ids.indexOf('v2026.9.29')).toBeLessThan(ids.indexOf('v2026.9.3'));
+    expect(ids.indexOf('v2026.3.7001')).toBeLessThan(ids.indexOf('v2026.3.7'));
+  });
+
+  it('footer links to the changelog', () => {
+    expect(page('').querySelector('footer a[href="/changelog/"]')).toBeTruthy();
+  });
+});

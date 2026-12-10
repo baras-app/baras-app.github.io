@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+/** v2026.2.1501 = Feb 15, build 1: same-day rebuilds append a build number to the day */
+function versionKey(id: string): number[] {
+  const [y, m, d] = id.slice(1).split('.');
+  const split = d.length > 2 ? (Number(d.slice(0, 2)) <= 31 ? 2 : 1) : d.length;
+  return [Number(y), Number(m), Number(d.slice(0, split)), d.length > split ? Number(d.slice(split)) : -1];
+}
+
+function newestFirst(a: number[], b: number[]): number {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return b[i] - a[i];
+  return 0;
+}
+
+const entries = (await getCollection('changelog')).sort((a, b) => newestFirst(versionKey(a.id), versionKey(b.id)));
+const releases = await Promise.all(entries.map(async (e) => ({ id: e.id, Content: (await render(e)).Content })));
+---
+
+<Base title="Changelog" description="Release notes for every BARAS version.">
+  <section class="container changelog">
+    <p class="eyebrow">Changelog</p>
+    <h1>Release notes</h1>
+    <p class="lede">What changed in each version of BARAS, newest first.</p>
+    {
+      releases.map(({ id, Content }) => (
+        <article id={id} class="prose">
+          <Content />
+        </article>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .changelog { max-width: 760px; padding-top: 56px; padding-bottom: 96px; }
+  h1 { font-size: 2.4rem; letter-spacing: -0.02em; margin: 0.4rem 0 0.4rem; }
+  .lede { color: var(--muted); margin: 0 0 2rem; }
+  article { padding: 28px 0; border-top: 1px solid var(--border); scroll-margin-top: var(--header-h); }
+  .prose { color: #d4d6db; }
+  .prose :global(h1) { font-size: 1.6rem; letter-spacing: -0.01em; margin: 0 0 0.8rem; }
+  .prose :global(h2) { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+  .prose :global(h3) { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(img) { max-width: 100%; height: auto; }
+</style>
