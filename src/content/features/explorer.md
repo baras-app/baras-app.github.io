@@ -18,4 +18,4 @@ gallery:
     caption: "Death recap: what killed them, the defensives they used and every event before it"
 ---
 
-Thirteen interactive views of every pull: damage, healing and damage taken by ability, charts, rotation, effect uptime, raid debuffs, aggro, a filterable combat log and the replay. The rotation view lines up every cycle with its DPS and the timing of each GCD, in Imperial or Republic names. Death recaps show what killed someone and which defensives they used, and Parsely percentiles show how each parse ranks.
+Thirteen interactive views of every pull: damage, healing and damage taken by ability, charts, rotation, effect uptime, raid debuffs, aggro, a filterable combat log and the replay. The rotation view lines up every cycle with its DPS and the timing of each GCD, in Imperial or Republic names. Death recaps show what killed someone and which defensives they used, and Parsely percentiles show how each parse ranks. One click copies a pull's summary, your personal stats or a challenge as an image, ready to paste into Discord.
