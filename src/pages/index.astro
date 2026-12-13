@@ -8,6 +8,7 @@ import FeatureMatrix from '../components/FeatureMatrix.astro';
 import Tabs from '../components/Tabs.astro';
 import TabPanel from '../components/TabPanel.astro';
 import Faq from '../components/Faq.astro';
+import Callout from '../components/Callout.astro';
 import { render } from 'astro:content';
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
@@ -40,6 +41,14 @@ const install = await Promise.all(
     <div class="container narrow">
       <p class="eyebrow">Install</p>
       <h2 class="section-title">Up and running in a minute.</h2>
+      <Callout title="Not on GitHub? Not BARAS.">
+        <p>
+          BARAS is published only on GitHub, the world's largest home for open source code, by the
+          <a href="https://github.com/baras-app">baras-app</a> organization. Every download on this site comes
+          straight from its <a href="https://github.com/baras-app/baras/releases">releases page</a>. If you find
+          BARAS offered anywhere else, it didn't come from us.
+        </p>
+      </Callout>
       <Tabs syncKey="os" autoSelectPlatform>
         {
           install.map(({ label, platform, Content }) => (
@@ -72,6 +81,8 @@ const install = await Promise.all(
   #install :global(.tab-panel) { color: var(--muted); }
   #install :global(.tab-panel strong), #install :global(.tab-panel a) { color: var(--text); }
   #install :global(.tab-panel a) { color: var(--accent-bright); }
+  #install :global(.callout) { margin: 0 0 24px; }
+  #install :global(.callout a) { color: var(--accent-bright); }
   #install :global(ol) { padding-left: 1.3rem; }
   #install :global(li) { margin: 0.3rem 0; }
   #install :global(.tab-panel img) {
