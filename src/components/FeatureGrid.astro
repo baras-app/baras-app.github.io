@@ -1,0 +1,107 @@
+---
+// The Features section: the app's four main tabs as cards with a screenshot, then the
+// rest as one-line rows. Text lives in src/content/features/*.md.
+import { getCollection, render } from 'astro:content';
+import Media from './Media.astro';
+
+const entries = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
+const features = await Promise.all(entries.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+const main = features.filter((f) => f.group === 'main');
+const rows = [{ label: 'Also in the box', items: features.filter((f) => f.group === 'more') }].filter((r) => r.items.length);
+---
+
+<div class="feature-grid">
+  <div class="cards">
+    {
+      main.map((f) => (
+        <article class="card">
+          {f.video ? (
+            <Media image={f.image} video={f.video} alt={f.alt!} ratio="16/10" placeholder={f.title} />
+          ) : (
+            <a class="shot" href={f.image?.src} target="_blank" rel="noopener" title="Open full size">
+              <Media image={f.image} alt={f.alt ?? f.title} ratio="16/10" placeholder={f.title} />
+            </a>
+          )}
+          <h3>{f.title}</h3>
+          <div class="body">
+            <f.Content />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="more">
+    {
+      rows.map((r) => (
+        <div class="group">
+          <p class="group-label">{r.label}</p>
+          <ul>
+            {r.items.map((f) => (
+              <li>
+                <h3>{f.title}</h3>
+                <div class="body">
+                  <f.Content />
+                  {f.link && (
+                    <a class="more-link" href={f.link.href}>
+                      {f.link.label} →
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .feature-grid { margin-top: 36px; display: grid; gap: 28px; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .card :global(.media) { box-shadow: none; }
+  .shot { display: block; border-radius: var(--radius); transition: transform 0.15s; }
+  .shot:hover { transform: translateY(-2px); }
+  .shot:hover :global(.media) { border-color: #4a9eff66; }
+  h3 { margin: 14px 0 4px; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .body { color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+  .body :global(p) { margin: 0; display: inline; }
+
+  .more {
+    display: grid;
+    gap: 18px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .group-label {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px 24px;
+  }
+  li h3 { margin: 0 0 2px; font-size: 0.98rem; }
+  .more-link { margin-left: 0.35em; white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

@@ -4,7 +4,7 @@ group: Getting started
 order: 2
 ---
 
-SWTOR has to run in **Fullscreen (Windowed)** mode. In exclusive fullscreen, the game draws over everything, including the overlays.
+SWTOR has to run in **Fullscreen (Windowed)** mode. In exclusive fullscreen, the game draws over everything.
 
 In the game, open Preferences → Graphics and set **Full Screen Exclusive mode** to **Fullscreen (Windowed)**.
 

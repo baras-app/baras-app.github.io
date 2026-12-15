@@ -38,7 +38,7 @@ describe('Media', () => {
 
   it('Media rejects bad video path', () => {
     const schema = featureSchema(fakeImage);
-    const base = { title: 't', eyebrow: 'e', order: 1, alt: 'a', placeholder: 'p' };
+    const base = { title: 't', group: 'main', order: 1, alt: 'a' };
     expect(schema.safeParse({ ...base, video: 'x.mp4' }).success).toBe(false);
     expect(schema.safeParse({ ...base, video: '/clips/x.mp4' }).success).toBe(true);
   });

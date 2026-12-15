@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
+import inlineEdit from "./integrations/inline-edit/index.ts";
 
 // Old Starlight URLs that were shared on Discord. Keep them working.
 /** @type {Record<string, string>} */
@@ -22,6 +23,7 @@ for (const s of ["customizing-overlays", "creating-a-profile", "setting-up-raid-
 
 export default defineConfig({
   site: "https://baras-app.github.io",
-  integrations: [mdx()],
+  // inlineEdit only runs under `astro dev`: an "Edit text" button in the dev toolbar.
+  integrations: [mdx(), inlineEdit()],
   redirects: oldPages,
 });

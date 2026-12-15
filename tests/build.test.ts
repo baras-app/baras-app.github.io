@@ -42,7 +42,8 @@ describe('layout', () => {
   it('footer credit', () => {
     const footer = page('').querySelector('footer')!;
     expect(footer.text).toContain('BARAS contributors');
-    expect(footer.text).toContain('MIT');
+    expect(footer.text).toContain('GPL-3.0-or-later');
+    expect(footer.text).not.toContain('MIT');
   });
 
   it.each(['', 'guides', '404.html'])('footer carries the repo disclaimer on /%s', (path) => {
@@ -54,7 +55,7 @@ describe('layout', () => {
       'Star Wars: The Old Republic and all related properties, including logos, character names, and game assets, are trademarks or registered trademarks of Lucasfilm Ltd. and/or Electronic Arts Inc.',
     );
     expect(text).toContain(
-      'BARAS is free. Its source code is available under the MIT License, so you can use, modify and share it.',
+      'BARAS is free and open source. Game icons, datamined game data, audio clips, fonts and icon sets are the property of their respective owners and are not covered by the BARAS licenses.',
     );
     expect(text).not.toMatch(/non-commercial/i);
     expect(text).not.toContain('Broadhaven');
@@ -148,142 +149,44 @@ describe('hero', () => {
 });
 
 describe('features', () => {
-  it('features section', () => {
-    const section = page('').querySelector('#features')!;
-    const rows = section.querySelectorAll('.feature-row');
-    expect(rows.map((r) => r.querySelector('h3')?.text.trim())).toEqual([
-      'Overlays',
-      'Encounter timers',
-      'Effects & raid frames',
-      'Replay',
-      'Data Explorer',
-      'Your whole raid history',
-    ]);
-    expect(rows.map((r) => r.classList.contains('flip'))).toEqual([false, true, false, true, false, true]);
-    expect(rows.every((r) => r.querySelector('.media'))).toBe(true);
-    expect(section.querySelector('.feature-strip')).toBeNull();
-    expect(section.text).not.toMatch(/\b\d+\s+overlays\b/i);
-  });
-});
+  const section = () => page('').querySelector('#features')!;
+  const titles = (sel: string) => section().querySelectorAll(sel).map((e) => e.text.trim());
 
-describe('feature media', () => {
-  it('history row shows the run summary', () => {
-    const row = page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Your whole raid history')!;
-    expect(row.querySelector('.media img')).not.toBeNull();
-    expect(row.querySelector('.media-placeholder')).toBeNull();
-    expect(row.querySelector('.body')?.text).toMatch(/fastest/i);
-    expect(row.querySelector('.body')?.text).toMatch(/run summar/i);
-    expect(row.querySelector('.media img')?.getAttribute('alt')).toMatch(/Dxun/);
+  it('heading, with no lead paragraph', () => {
+    expect(section().querySelector('.section-title')?.text.trim()).toBe('Your whole raid night, in one app.');
+    expect(section().querySelector('.section-lead')).toBeNull();
   });
 
-  const explorer = () =>
-    page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === 'Data Explorer')!;
+  it('the four main tabs are cards with a screenshot or clip', () => {
+    expect(titles('.card h3')).toEqual(['Overlays', 'Analysis', 'Timers', 'Effects']);
+    for (const card of section().querySelectorAll('.card')) {
+      expect(card.querySelector('.media img, .media video')).not.toBeNull();
+      expect(card.querySelector('.media-placeholder')).toBeNull();
+    }
+  });
 
-  it('Data Explorer row plays the rotation clip', () => {
-    const row = explorer();
-    const video = row.querySelector('.media video')!;
+  it('screenshots open full size', () => {
+    for (const a of section().querySelectorAll('.card a.shot')) expect(a.getAttribute('href')).toMatch(/\.(png|jpg|webp)$/);
+  });
+
+  it('Analysis plays the rotation clip', () => {
+    const card = section().querySelectorAll('.card').find((c) => c.querySelector('h3')?.text.trim() === 'Analysis')!;
+    const video = card.querySelector('.media video')!;
     expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/explorer-rotation.mp4');
     expect(video.getAttribute('poster')).toBeTruthy();
-    expect(row.querySelector('.media-placeholder')).toBeNull();
-    expect(row.querySelector('.body')?.text).toMatch(/rotation/i);
     const clip = join(DIST, 'clips/explorer-rotation.mp4');
     expect(existsSync(clip)).toBe(true);
     expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
   });
 
-  it('Data Explorer row has an Overview, Charts and Death recap gallery that opens full size', () => {
-    const items = explorer().querySelectorAll('.gallery figure');
-    expect(items.map((f) => f.querySelector('figcaption')?.text.trim().split(':')[0])).toEqual(['Overview', 'Charts', 'Death recap']);
-    for (const f of items) {
-      const a = f.querySelector('a')!;
-      expect(a.getAttribute('href')).toMatch(/\.(png|jpg|webp)$/);
-      expect(a.querySelector('img')?.getAttribute('alt')).toBeTruthy();
-    }
-  });
-});
-
-describe('feature media, all rows', () => {
-  const row = (title: string) =>
-    page('').querySelectorAll('#features .feature-row').find((r) => r.querySelector('h3')?.text.trim() === title)!;
-  const captions = (title: string) =>
-    row(title).querySelectorAll('.gallery figcaption').map((c) => c.text.trim().split(':')[0]);
-
-  it('timers and effects rows show their editors', () => {
-    for (const title of ['Encounter timers', 'Effects & raid frames']) {
-      expect(row(title).querySelector('.media img'), title).not.toBeNull();
-      expect(row(title).querySelector('.media-placeholder'), title).toBeNull();
-    }
-  });
-
-  it('replay row plays the light-mode replay clip', () => {
-    const video = row('Replay').querySelector('.media video')!;
-    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/replay.mp4');
-    expect(video.getAttribute('poster')).toBeTruthy();
-    const clip = join(DIST, 'clips/replay.mp4');
-    expect(existsSync(clip)).toBe(true);
-    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
-  });
-
-  it('galleries', () => {
-    expect(captions('Overlays')).toEqual(['Overlay controls']);
-    expect(captions('Your whole raid history')).toEqual(['Boss statistics', 'Character roster']);
-  });
-});
-
-describe('feature matrix', () => {
-  it('sits above the feature rows, in four groups', () => {
-    const section = page('').querySelector('#features')!;
-    const matrix = section.querySelector('.feature-matrix')!;
-    expect(matrix).not.toBeNull();
-    expect(section.innerHTML.indexOf('feature-matrix')).toBeLessThan(section.innerHTML.indexOf('feature-row'));
-    const groups = matrix.querySelectorAll('.matrix-group');
-    expect(groups.map((g) => g.querySelector('h3')?.text.trim())).toEqual([
-      'Overlays',
-      'Timers & effects',
-      'History & stats',
-      'Logs & characters',
-    ]);
-    for (const g of groups) expect(g.querySelectorAll('li').length).toBeGreaterThanOrEqual(5);
-  });
-
-  it('Features heading', () => {
-    expect(page('').querySelector('#features .section-title')?.text.trim()).toBe('Everything you could ask for in a parser.');
-  });
-
-  it('lead line under the Features heading', () => {
-    expect(page('').querySelector('#features .section-lead')?.text).toContain('most complete timer and effects system');
+  it('the rest are one-liners under the cards', () => {
+    expect(titles('.group-label')).toEqual(['Also in the box']);
+    expect(titles('.more li h3')).toEqual(['History', 'PvP Support', 'Characters', 'Log management', 'Streaming Support']);
+    for (const li of section().querySelectorAll('.more li')) expect(li.querySelector('.body')!.text.trim().length).toBeLessThan(160);
   });
 
   it('names no other parser', () => {
-    const text = page('').querySelector('.feature-matrix')!.text;
-    expect(text).not.toMatch(/starparse|orbs/i);
-    for (const item of [
-      '30+ customizable overlays',
-      'alacrity',
-      '1,000+',
-      'trigger types',
-      'encounter state',
-      'every DoT',
-      'configuration-driven',
-      'interactive Data Explorer',
-      'Replay',
-      'GCD',
-      'PvP',
-      'lockouts',
-      'Advanced log management',
-    ]) {
-      expect(text).toContain(item);
-    }
-    // Generic parser basics aren't the pitch.
-    expect(text).not.toMatch(/threat meters|boss health bars/i);
-    expect(text).not.toMatch(/one-click|calendar|Tracks phases|chain off/i);
-  });
-
-  it('app-wide points sit under the groups', () => {
-    const footer = page('').querySelector('.feature-matrix .matrix-footer')!.text;
-    for (const item of ['22 themes', 'Colorblind', 'scaling', 'Windows, macOS & Linux', 'No telemetry', 'open source']) {
-      expect(footer).toContain(item);
-    }
+    expect(section().text).not.toMatch(/starparse|orbs|parsec/i);
   });
 });
 
@@ -316,7 +219,7 @@ describe('faq', () => {
     'How do I update BARAS?',
     'How do I report a bug or get help?',
     'Is BARAS allowed under the SWTOR Terms of Service?',
-    'How does BARAS interact with my computer? Is it safe to use?',
+    'What does BARAS do on my computer?',
     'Will BARAS slow down my game?',
     'Why do Windows and macOS warn that BARAS isn\'t trusted?',
     'I\'m coming from StarParse. Can I bring my settings or timers?',

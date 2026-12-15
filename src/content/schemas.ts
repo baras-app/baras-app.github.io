@@ -2,24 +2,23 @@ import { z } from 'astro/zod';
 
 type ImageHelper = () => z.ZodTypeAny;
 
+/** One entry in the Features section. The body is one or two sentences. */
 export const featureSchema = (image: ImageHelper) =>
-  z.object({
-    title: z.string(),
-    /** Small gold label above the title */
-    eyebrow: z.string(),
-    order: z.number(),
-    /** Screenshot in src/assets/screenshots/, relative to the Markdown file */
-    image: image().optional(),
-    /** Looping clip in public/clips/, e.g. /clips/overlays.mp4 */
-    video: z.string().startsWith('/clips/').optional(),
-    alt: z.string(),
-    /** Shown in the placeholder box until a screenshot or clip exists */
-    placeholder: z.string(),
-    /** Extra screenshots shown small under the row; each opens full size */
-    gallery: z
-      .array(z.object({ image: image(), alt: z.string(), caption: z.string() }))
-      .optional(),
-  });
+  z
+    .object({
+      title: z.string(),
+      /** main: a card with a screenshot. more: a one-line item under the cards. */
+      group: z.enum(['main', 'more']),
+      order: z.number(),
+      /** Screenshot in src/assets/screenshots/, relative to the Markdown file; the poster frame when there's a video */
+      image: image().optional(),
+      /** Looping clip in public/clips/, e.g. /clips/overlays.mp4 */
+      video: z.string().startsWith('/clips/').optional(),
+      alt: z.string().optional(),
+      /** A "read more" link after the text */
+      link: z.object({ href: z.string(), label: z.string() }).optional(),
+    })
+    .refine((d) => !(d.image || d.video) || d.alt, { message: 'alt is required with an image or video', path: ['alt'] });
 
 export const installSchema = z.object({
   label: z.enum(['Windows', 'macOS', 'Linux']),

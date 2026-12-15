@@ -6,7 +6,7 @@ order: 1
 
 Yes.
 
-BARAS is an external application that only reads the combat log files. The game's developers write that information to the logs on purpose, for players to use. On the release of 7.0 the developers expanded the combat logging capabilities at the request of the community to better support community tools.
+BARAS is an external application that only reads the combat log files. The game's developers offer combat logging for players to use, and version 7.0 expanded the combat logging capabilities to provide even more information.
 
 BARAS is not a mod. It does **not**:
 
@@ -15,4 +15,4 @@ BARAS is not a mod. It does **not**:
 - intercept traffic between the game client and the server
 - send input to the game
 
-**BARAS never interacts with the SWTOR game client directly.** Everything it does comes from the combat logs.
+**BARAS never interacts with the SWTOR game client directly.** It reads combat logs the game provides. That's it.

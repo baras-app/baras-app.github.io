@@ -2,10 +2,10 @@
 // Update these when the numbers change. The timer count comes from the app's
 // core/definitions/encounters ([[boss.timer]] entries).
 const stats = [
-  { value: 'Blazing-fast parsing', label: 'A 200 MB log in about a second, phases and all*' },
-  { value: 'Tiny, stable memory footprint', label: "Doesn't grow with your logs. Run it as long as you want." },
-  { value: 'Fully configurable', label: '1,000+ built-in timers, every one editable' },
-  { value: 'Fully customizable', label: '30+ overlays, styled your way' },
+  { value: 'Ultra-Performant', label: 'Wide in features. Slim on your RAM. Under 300 MB of memory, even with every overlay running in combat.' },
+  { value: 'Highly Customizable', label: "30+ overlays with a huge range of customization options." },
+  { value: 'Complete Encounter Logic', label: '1000+ timers out of the box, along with phase, advanced state tracking, and raid challenges' },
+  { value: 'Analysis', label: 'A complete analysis tool offering 13+ data views, pull comparisons, and a full in-app replay' },
 ];
 ---
 
@@ -21,10 +21,6 @@ const stats = [
         ))
       }
     </ul>
-    <p class="stats-note">
-      *Measured on a 32-core desktop. Parsing runs in parallel, so it scales with your CPU.
-      Built in Rust.
-    </p>
   </div>
 </section>
 
@@ -52,7 +48,6 @@ const stats = [
     color: var(--text);
   }
   .stat-label { color: var(--muted); font-size: 0.9rem; }
-  .stats-note { margin: 16px 0 0; color: var(--faint); font-size: 0.78rem; }
 
   @media (max-width: 760px) {
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
