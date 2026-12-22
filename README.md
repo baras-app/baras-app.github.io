@@ -77,6 +77,8 @@ image: ../../assets/screenshots/overlays.png
 
 The pictures at the top of the page are the `slides` in `src/components/Hero.astro`.
 
+**Several screenshots:** list them under `gallery:` (each with `image:` and `alt:`) and they become a carousel. See `src/content/features/analysis.md`.
+
 **Clip:** save an MP4 in `public/clips/` and set `video:`. If `image:` is also set, it's shown as the still frame until the clip plays. Clips play muted and on loop, only while they're on screen. Visitors who've asked their system for reduced motion get a play button instead.
 
 ```md

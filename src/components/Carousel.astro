@@ -4,17 +4,23 @@ import Media from './Media.astro';
 
 interface Props {
   slides: { image: ImageMetadata; alt: string }[];
+  label: string;
+  ratio: '16/9' | '16/10';
+  /** Shown width, for picking the image size */
+  sizes: string;
+  /** Load the first picture immediately (use for the hero only) */
+  eager?: boolean;
 }
-const { slides } = Astro.props;
+const { slides, label, ratio, sizes, eager = false } = Astro.props;
 ---
 
-<div class="carousel" role="group" aria-roledescription="carousel" aria-label="Overlay screenshots">
+<div class="carousel" role="group" aria-roledescription="carousel" aria-label={label} style={`--ratio:${ratio}`}>
   <div class="track">
     {
       slides.map((s, i) => (
         <figure class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
           <a href={s.image.src} target="_blank" rel="noopener" title="Open full size">
-            <Media class="hero-media" image={s.image} alt={s.alt} ratio="16/9" placeholder={s.alt} sizes="(max-width: 760px) 100vw, 710px" eager={i === 0} />
+            <Media image={s.image} alt={s.alt} ratio={ratio} placeholder={s.alt} sizes={sizes} eager={eager && i === 0} />
           </a>
         </figure>
       ))
@@ -71,8 +77,8 @@ const { slides } = Astro.props;
   .arrow {
     --size: 38px;
     position: absolute;
-    /* Middle of the 16:9 picture, not of the picture and dots */
-    top: calc(100cqw * 9 / 32 - var(--size) / 2);
+    /* Middle of the picture, not of the picture and dots */
+    top: calc(100cqw / (var(--ratio)) / 2 - var(--size) / 2);
     display: grid;
     place-items: center;
     width: var(--size);

@@ -1,7 +1,7 @@
 ---
 import Download from './Download.astro';
 import { Image } from 'astro:assets';
-import HeroCarousel from './HeroCarousel.astro';
+import Carousel from './Carousel.astro';
 import mascot from '../assets/app-icon.png';
 import transparent from '../assets/screenshots/hero-overlays-transparent.jpg';
 import custom from '../assets/screenshots/hero-overlays-custom.jpg';
@@ -36,7 +36,7 @@ const slides = [
         <a href="/#terms-of-service">Learn more</a>
       </p>
     </div>
-    <HeroCarousel slides={slides} />
+    <Carousel slides={slides} label="Overlay screenshots" ratio="16/9" sizes="(max-width: 760px) 100vw, 710px" eager />
   </div>
 </section>
 
@@ -93,7 +93,7 @@ const slides = [
   .trust-part, .trust a { white-space: nowrap; }
   .trust a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
   .trust a:hover { color: var(--text); }
-  .hero :global(.hero-media) {
+  .hero :global(.media) {
     border-color: #4a9eff40;
     box-shadow: none;
   }

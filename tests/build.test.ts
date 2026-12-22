@@ -152,12 +152,12 @@ describe('features', () => {
   const titles = (sel: string) => section().querySelectorAll(sel).map((e) => e.text.trim());
 
   it('heading, with no lead paragraph', () => {
-    expect(section().querySelector('.section-title')?.text.trim()).toBe('Your whole raid night, in one app.');
+    expect(section().querySelector('.section-title')?.text.trim()).toBe('Addon-quality raid tools, straight from your combat log.');
     expect(section().querySelector('.section-lead')).toBeNull();
   });
 
-  it('the four main tabs are cards with a screenshot or clip', () => {
-    expect(titles('.card h3')).toEqual(['Overlays', 'Analysis', 'Timers', 'Effects']);
+  it('the main features are cards with a screenshot', () => {
+    expect(titles('.card h3')).toEqual(['Overlays', 'Analysis', 'History', 'PvP Support', 'Characters', 'Log management']);
     for (const card of section().querySelectorAll('.card')) {
       expect(card.querySelector('.media img, .media video')).not.toBeNull();
       expect(card.querySelector('.media-placeholder')).toBeNull();
@@ -168,19 +168,15 @@ describe('features', () => {
     for (const a of section().querySelectorAll('.card a.shot')) expect(a.getAttribute('href')).toMatch(/\.(png|jpg|webp)$/);
   });
 
-  it('Analysis plays the rotation clip', () => {
+  it('Analysis is a carousel of Data Explorer views, with no clip', () => {
     const card = section().querySelectorAll('.card').find((c) => c.querySelector('h3')?.text.trim() === 'Analysis')!;
-    const video = card.querySelector('.media video')!;
-    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/explorer-rotation.mp4');
-    expect(video.getAttribute('poster')).toBeTruthy();
-    const clip = join(DIST, 'clips/explorer-rotation.mp4');
-    expect(existsSync(clip)).toBe(true);
-    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
+    expect(card.querySelectorAll('.carousel .slide img').length).toBe(5);
+    expect(section().querySelector('video')).toBeNull();
   });
 
   it('the rest are one-liners under the cards', () => {
     expect(titles('.group-label')).toEqual(['Also in the box']);
-    expect(titles('.more li h3')).toEqual(['History', 'PvP Support', 'Characters', 'Log management', 'Streaming Support']);
+    expect(titles('.more li h3')).toEqual(['Timers', 'Effects', 'Streaming Support']);
     for (const li of section().querySelectorAll('.more li')) expect(li.querySelector('.body')!.text.trim().length).toBeLessThan(160);
   });
 

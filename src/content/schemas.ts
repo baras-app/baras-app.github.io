@@ -15,6 +15,8 @@ export const featureSchema = (image: ImageHelper) =>
       /** Looping clip in public/clips/, e.g. /clips/overlays.mp4 */
       video: z.string().startsWith('/clips/').optional(),
       alt: z.string().optional(),
+      /** Several screenshots shown as a carousel, in place of image */
+      gallery: z.array(z.object({ image: image(), alt: z.string() })).min(2).optional(),
       /** A "read more" link after the text */
       link: z.object({ href: z.string(), label: z.string() }).optional(),
     })

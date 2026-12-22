@@ -1,11 +1,14 @@
 ---
-// The Features section: the app's four main tabs as cards with a screenshot, then the
+// The Features section: the main features as cards with a screenshot, then the
 // rest as one-line rows. Text lives in src/content/features/*.md.
+import type { ImageMetadata } from 'astro';
 import { getCollection, render } from 'astro:content';
+import Carousel from './Carousel.astro';
 import Media from './Media.astro';
 
 const entries = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
 const features = await Promise.all(entries.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+const SIZES = '(max-width: 760px) 100vw, 515px';
 const main = features.filter((f) => f.group === 'main');
 const rows = [{ label: 'Also in the box', items: features.filter((f) => f.group === 'more') }].filter((r) => r.items.length);
 ---
@@ -15,11 +18,13 @@ const rows = [{ label: 'Also in the box', items: features.filter((f) => f.group 
     {
       main.map((f) => (
         <article class="card">
-          {f.video ? (
+          {f.gallery ? (
+            <Carousel slides={f.gallery as { image: ImageMetadata; alt: string }[]} label={`${f.title} screenshots`} ratio="16/10" sizes={SIZES} />
+          ) : f.video ? (
             <Media image={f.image} video={f.video} alt={f.alt!} ratio="16/10" placeholder={f.title} />
           ) : (
             <a class="shot" href={f.image?.src} target="_blank" rel="noopener" title="Open full size">
-              <Media image={f.image} alt={f.alt ?? f.title} ratio="16/10" placeholder={f.title} />
+              <Media image={f.image} alt={f.alt ?? f.title} ratio="16/10" placeholder={f.title} sizes={SIZES} />
             </a>
           )}
           <h3>{f.title}</h3>
@@ -60,10 +65,21 @@ const rows = [{ label: 'Also in the box', items: features.filter((f) => f.group 
   .feature-grid { margin-top: 36px; display: grid; gap: 28px; }
   .cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 22px;
   }
   .card :global(.media) { box-shadow: none; }
+  /* On the picture, so the titles of a row line up */
+  .card :global(.dots) {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #0e0f13cc;
+  }
   .shot { display: block; border-radius: var(--radius); transition: transform 0.15s; }
   .shot:hover { transform: translateY(-2px); }
   .shot:hover :global(.media) { border-color: #4a9eff66; }
@@ -98,10 +114,7 @@ const rows = [{ label: 'Also in the box', items: features.filter((f) => f.group 
   li h3 { margin: 0 0 2px; font-size: 0.98rem; }
   .more-link { margin-left: 0.35em; white-space: nowrap; }
 
-  @media (max-width: 960px) {
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
     .cards { grid-template-columns: 1fr; }
   }
 </style>

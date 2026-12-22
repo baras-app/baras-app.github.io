@@ -1,7 +1,7 @@
 ---
 title: Streaming Support
 group: more
-order: 5
+order: 3
 ---
 
 Mirror your overlays into OBS as a browser source.
