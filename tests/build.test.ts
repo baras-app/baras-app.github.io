@@ -82,16 +82,15 @@ describe('hero', () => {
     expect(doc.querySelector('.dl-also')?.text.trim()).toBe('Available for');
   });
 
-  it('hero plays the replay clip with a poster frame', () => {
+  it('hero shows the overlay screenshots in a carousel', () => {
     const hero = page('').querySelector('.hero')!;
-    const video = hero.querySelector('.media video')!;
-    expect(video.querySelector('source')?.getAttribute('src')).toBe('/clips/hero.mp4');
-    expect(video.getAttribute('poster')).toMatch(/\.(webp|jpg|png)$/);
-    expect(hero.querySelector('.media-placeholder')).toBeNull();
-    const clip = join(DIST, 'clips/hero.mp4');
-    expect(existsSync(clip)).toBe(true);
-    expect(statSync(clip).size).toBeLessThan(4 * 1024 * 1024);
-    expect(hero.querySelector('h1')?.text.trim()).toBe('The endgame of SWTOR parsers.');
+    const slides = hero.querySelectorAll('.carousel .slide');
+    expect(slides.length).toBe(2);
+    for (const s of slides) {
+      expect(s.querySelector('.media img')?.getAttribute('alt')).toBeTruthy();
+      expect(existsSync(join(DIST, s.querySelector('a')!.getAttribute('href')!))).toBe(true);
+    }
+    expect(hero.querySelector('h1')?.text.trim()).toBe('The Endgame of SWTOR Parsers');
   });
 
   it('platform icons on the download links', () => {

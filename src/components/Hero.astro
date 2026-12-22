@@ -1,15 +1,21 @@
 ---
-import { existsSync } from 'node:fs';
-import type { ImageMetadata } from 'astro';
 import Download from './Download.astro';
 import { Image } from 'astro:assets';
-import Media from './Media.astro';
+import HeroCarousel from './HeroCarousel.astro';
 import mascot from '../assets/app-icon.png';
+import transparent from '../assets/screenshots/hero-overlays-transparent.jpg';
+import custom from '../assets/screenshots/hero-overlays-custom.jpg';
 
-// Drop src/assets/screenshots/hero.png (and optionally public/clips/hero.mp4) in place to replace the placeholder.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/hero.{png,jpg,jpeg,webp}', { eager: true });
-const heroImage = Object.values(shots)[0]?.default;
-const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : undefined;
+const slides = [
+  {
+    image: transparent,
+    alt: 'BARAS overlays over the game in the Transparent preset: boss timers, boss health, challenges, damage, healing and threat meters, cooldowns, effects and DoTs',
+  },
+  {
+    image: custom,
+    alt: 'The same BARAS overlays over the game in a custom style with a condensed, outlined font',
+  },
+];
 ---
 
 <section class="hero">
@@ -30,15 +36,7 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
         <a href="/#terms-of-service">Learn more</a>
       </p>
     </div>
-    <Media
-      class="hero-media"
-      image={heroImage}
-      video={heroVideo}
-      alt="BARAS replaying a raid boss pull on the operation's map"
-      ratio="16/9"
-      placeholder="a boss pull replayed on the map"
-      eager
-    />
+    <HeroCarousel slides={slides} />
   </div>
 </section>
 
@@ -59,8 +57,8 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
   .grid {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 32px;
     align-items: center;
   }
   .copy :global(.mascot) {
@@ -97,9 +95,15 @@ const heroVideo = existsSync('public/clips/hero.mp4') ? '/clips/hero.mp4' : unde
   .trust a:hover { color: var(--text); }
   .hero :global(.hero-media) {
     border-color: #4a9eff40;
-    box-shadow: 0 24px 60px #000b, 0 0 48px #4a9eff22;
+    box-shadow: none;
   }
 
+  /* Wide windows: the picture runs past the text column's right edge */
+  .grid :global(.carousel) { margin-right: calc(-1 * clamp(0px, 50vw - var(--maxw) / 2 - 24px, 110px)); }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  }
   @media (max-width: 760px) {
     .hero { padding: 48px 0 60px; }
     .grid { grid-template-columns: 1fr; gap: 36px; }

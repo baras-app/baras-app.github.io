@@ -75,9 +75,9 @@ Until you add media, each slot shows a labelled placeholder at the correct shape
 image: ../../assets/screenshots/overlays.png
 ```
 
-The image at the top of the page is picked up automatically from `src/assets/screenshots/hero.png`.
+The pictures at the top of the page are the `slides` in `src/components/Hero.astro`.
 
-**Clip:** save an MP4 in `public/clips/` and set `video:`. If `image:` is also set, it's shown as the still frame until the clip plays. Clips play muted and on loop, only while they're on screen. Visitors who've asked their system for reduced motion get a play button instead. For the top of the page, `public/clips/hero.mp4` is picked up automatically.
+**Clip:** save an MP4 in `public/clips/` and set `video:`. If `image:` is also set, it's shown as the still frame until the clip plays. Clips play muted and on loop, only while they're on screen. Visitors who've asked their system for reduced motion get a play button instead.
 
 ```md
 video: /clips/overlays.mp4
